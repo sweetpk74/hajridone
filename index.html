@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21312a">
-<title>HajriDone v5 — the agent that finishes payday</title>
+<title>HajriDone v6 — the agent that finishes payday</title>
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
@@ -225,7 +225,7 @@ nav button.on .nic{color:var(--brick)}
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v5</span></h1><div class="tag" id="tagline"></div></div>
+ <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v6</span></h1><div class="tag" id="tagline"></div></div>
  <button class="langbtn" id="langBtn" onclick="toggleLang()"></button>
 </div>
 <div class="datebar">
@@ -336,7 +336,7 @@ nav button.on .nic{color:var(--brick)}
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="printhead">HajriDone v5</div>
+ <div class="printhead">HajriDone v6</div>
  <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
@@ -370,10 +370,10 @@ nav button.on .nic{color:var(--brick)}
 const L={
 en:{tagline:'The agent that finishes payday',langBtn:'Roman Urdu',date:'Date',today:'Today',
 navDash:'Dashboard',navCrew:'Crew',navPayday:'Payday',navSheet:'Sheet',
-heroKicker:'Payday',heroRun:'▶ Run payday agent',heroCrew:'Mark hajri',
+heroKicker:'Payday',heroRun:'▶ Run payday agent',heroCrew:'Mark attendance',
 heroSub:(n,cut,udh)=>`Total to pay ${n} worker${n===1?'':'s'} on this day — Advance deducted: ${cut} · Udhaar remaining: ${udh}. Stop the agent halfway, it resumes from its checkpoint.`,
-notMarked:'Attendance not marked',notMarkedSub:'Hajri has not been marked for this day, so pay is Rs 0. Mark Present / Half / Absent on the Crew tab — unmarked days never count in weekly or monthly totals.',
-futureDay:'This date is in the future — hajri can only be marked on the day itself. Pay is Rs 0 until then.',
+notMarked:'Attendance not marked',notMarkedSub:'Attendance has not been marked for this day, so pay is Rs 0. Mark Present / Half / Absent on the Crew tab — unmarked days never count in weekly or monthly totals.',
+futureDay:'This date is in the future — attendance can only be marked on the day itself. Pay is Rs 0 until then.',
 presentToday:'Present',earnedToday:'Earned',advanceGiven:'Advance given',totalToPay:'Total to pay',
 attTitle:'Attendance',attHint:'Live from the crew screen — tap Present, Half or Absent and this updates.',ringLabel:'PRESENT',
 present:'Present',half:'Half',halfDay:'Half day',absent:'Absent',
@@ -381,7 +381,7 @@ barsTitle:'Who earns what',barsHint:'Earned pay before advance deduction, per wo
 noCrewBars:'No crew yet — add workers on the Crew tab.',
 totalsTitle:'Weekly & monthly totals',totalsHint:'Pay totals for the week and month of the selected date.',
 weekTotal:'This week',monthTotal:'This month',
-khataTitle:'Advance ledger (udhaar khata)',khataHint:'Per worker: advance taken, advance cut on paid days, udhaar still remaining.',
+khataTitle:'Advance ledger',khataHint:'Per worker: advance taken, advance cut on paid days, udhaar still remaining.',
 khataTaken:'Taken',khataCut:'Cut',khataRem:'Udhaar remaining',khataEmpty:'No workers yet.',
 agentTitle:'Agent status',agentOpen:'Open payday agent →',
 noRun:'No run yet for this day. The agent is ready when you are.',
@@ -389,17 +389,17 @@ runDone:d=>'✓ Payday run done — '+d+'. Payment sheet is ready on the Sheet t
 runPaused:(s)=>`⏸ Job paused at step ${s} of 6 — checkpoint saved, resume anytime.`,
 paidBanner:d=>'✓ PAID — this day was paid on '+d+'. It cannot be paid again by mistake.',
 helpTitle:'Help',
-help:[['How to mark hajri','Pick the date at the top, open Crew, and tap Present / Half / Absent for each worker. Pay updates instantly. A new day starts with fresh hajri — workers, rates and udhaar carry over. Old dates stay saved: pick any previous date to see that day again.'],
-['Advance and udhaar','Advance is money already given before payday; it is deducted from earnings. If advance is more than earnings, pay is Rs 0 and the leftover becomes udhaar for the next day — it never cuts another worker\'s money. The udhaar khata shows taken, cut and remaining per worker.'],
-['How payday runs','Open Payday and tap Run. The agent verifies rates, computes pay, deducts advances, checks guardrails and writes the sheet. Then on the Sheet tap "Paid kar diya" — the day gets a PAID badge with date/time and the advance is cut from the ledger.'],
+help:[['How to mark attendance','Pick the date at the top, open Crew, and tap Present / Half / Absent for each worker. Pay updates instantly. A new day starts with fresh attendance — workers, rates and udhaar carry over. Old dates stay saved: pick any previous date to see that day again.'],
+['Advance and udhaar','Advance is money already given before payday; it is deducted from earnings. If advance is more than earnings, pay is Rs 0 and the leftover becomes udhaar for the next day — it never cuts another worker\'s money. The advance ledger shows taken, cut and remaining per worker.'],
+['How payday runs','Open Payday and tap Run. The agent verifies rates, computes pay, deducts advances, checks guardrails and writes the sheet. Then on the Sheet tap "Mark paid" — the day gets a PAID badge with date/time and the advance is cut from the ledger.'],
 ['Backup','On the Crew tab, Export saves all data as a file. Import brings it back on a new phone (it warns before replacing existing data).']],
 privacy:'🔒 Your data is saved only on this phone. It is not sent anywhere — no signup, no payment.',
-crewTitle:"Crew & hajri",crewSub:'Tap Present / Half / Absent, enter advance and overtime hours. Rates are never invented — a missing rate stops the agent and asks.',
+crewTitle:"Crew & attendance",crewSub:'Tap Present / Half / Absent, enter advance and overtime hours. Rates are never invented — a missing rate stops the agent and asks.',
 searchPh:'🔎 Search worker by name or role…',
 perDay:'/day',rateBad:'rate is wrong — edit it',advLabel:'ADV Rs',otLabel:'OT hrs',
-udhaarNext:a=>'Udhaar agle din: '+a,otLine:(h,r,a)=>`Overtime: ${h}h × ${r} = ${a}`,
+udhaarNext:a=>'Udhaar remaining: '+a,otLine:(h,r,a)=>`Overtime: ${h}h × ${r} = ${a}`,
 edit:'✏️ Edit',del:'🗑 Delete',call:'📞 Call',
-ledgerLine:(t,c,r)=>`Khata — advance taken ${t} · cut ${c} · udhaar remaining ${r}`,
+ledgerLine:(t,c,r)=>`Ledger — advance taken ${t} · cut ${c} · udhaar remaining ${r}`,
 noCrew:'No crew yet',noCrewSub:'Add your first worker below.',noMatch:'No worker matches your search.',
 addTitle:'Add a worker',addHint:'New worker joins the crew instantly, saved on this phone. Phone and overtime rate are optional.',
 namePh:'Worker name',ratePh:'Daily rate (Rs)',phonePh:'Phone (optional)',otRatePh:'OT rate/hr',addBtn:'+ Add to crew',
@@ -439,8 +439,8 @@ paidLockMsg:'This day is PAID — remove Paid on the Sheet first, then change it
 paidRunMsg:'This day is PAID — payday will not run again.',
 runFirstMsg:'Run the Payday agent first, then mark paid.',
 crewFirstMsg:'Add the crew first',
-notMarkedMsg:'Attendance is not marked for this day — mark hajri on the Crew tab first.',
-futureMsg:'This date is in the future — hajri can only be marked on the day itself.',
+notMarkedMsg:'Attendance is not marked for this day — mark attendance on the Crew tab first.',
+futureMsg:'This date is in the future — attendance can only be marked on the day itself.',
 stoppedMsg:'Stopped — checkpoint saved ⏸',
 finishedMsg:'Payday finished ✓ Sheet is ready',
 resumeMsg:'Unfinished job found — resume it from the Payday tab ↩',
@@ -485,9 +485,9 @@ help:[['Hajri kaise lagayein','Upar se tareekh chuno, Crew kholo, har mazdoor ke
 privacy:'🔒 Tumhara data sirf is phone par save hai. Kahin nahi jata — no signup, no payment.',
 crewTitle:'Crew aur hajri',crewSub:'Present / Half / Absent dabao, advance aur overtime hours likho. Rate kabhi invent nahi hota — rate na ho to agent ruk kar poochta hai.',
 searchPh:'🔎 Naam ya kaam se mazdoor dhoondo…',
-perDay:'/din',rateBad:'rate ghalat hai — edit karo',advLabel:'ADV Rs',otLabel:'OT ghantay',
+perDay:'/din',rateBad:'rate ghalat hai — badlo',advLabel:'ADV Rs',otLabel:'OT ghantay',
 udhaarNext:a=>'Udhaar agle din: '+a,otLine:(h,r,a)=>`Overtime: ${h} ghantay × ${r} = ${a}`,
-edit:'✏️ Edit',del:'🗑 Delete',call:'📞 Call karo',
+edit:'✏️ Badlo',del:'🗑 Hatayo',call:'📞 Call karo',
 ledgerLine:(t,c,r)=>`Khata — advance liya ${t} · kata ${c} · udhaar baqi ${r}`,
 noCrew:'Crew khali hai',noCrewSub:'Pehla mazdoor neeche add karo.',noMatch:'Is naam ka koi mazdoor nahi mila.',
 addTitle:'Mazdoor add karo',addHint:'Naya mazdoor foran crew mein aa jayega, is phone par save. Phone aur overtime rate optional hain.',
@@ -507,12 +507,12 @@ earnedWord:'kamai',advanceWord:'advance',totalLabel:'Kul dena hai',
 copyBtn:'📋 Payment sheet copy karo',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
 paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet khali hai',sheetEmptySub:'Crew add karo, phir payday chalao.',
-editTitle:'Mazdoor edit karo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
-cancel:'Cancel',saveBtn:'Save karo',
+editTitle:'Mazdoor badlo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
+cancel:'Rehne do',saveBtn:'Save karo',
 confirmYes:'Haan, pakka',confirmNo:'Nahi, rehne do',
 roles:{Mason:'Mistri',Helper:'Helper',Carpenter:'Badhai',Electrician:'Bijli wala',Plumber:'Plumber',Painter:'Painter',Worker:'Mazdoor'},
 rateMsg:'Rate 0 se zyada likho, minus rate nahi chalega.',
-nameMsg:'Name likho — agent naam invent nahi karta.',
+nameMsg:'Naam likho — agent naam invent nahi karta.',
 nameEmptyMsg:'Naam khali nahi ho sakta — naam likho.',
 advNegMsg:'Advance minus nahi ho sakta — 0 ya zyada likho.',
 otNegMsg:'Overtime hours minus nahi ho sakte — 0 ya zyada likho.',
@@ -533,7 +533,7 @@ stoppedMsg:'Ruk gaya — checkpoint save hai ⏸',
 finishedMsg:'Payday khatam ✓ Sheet tayyar hai',
 resumeMsg:'Adhoora job mila — Payday tab se Resume karo ↩',
 agentStopMsg:n=>'Agent ruk gaya — '+n+' ka rate ghalat hai. Rate 0 se zyada likho, minus rate nahi chalega.',
-agentStopOtMsg:n=>'Agent ruk gaya — '+n+' ka overtime rate nahi hai. Edit karke overtime rate likho.',
+agentStopOtMsg:n=>'Agent ruk gaya — '+n+' ka overtime rate nahi hai. Badlo dabaa kar overtime rate likho.',
 exportMsg:'Backup file download ho gayi ✓',
 importMsg:'Backup import ho gaya ✓ Crew aur totals wapas aa gaye.',
 importBadMsg:'Ye backup file sahi nahi hai — HajriDone ki export file chuno.',
@@ -543,10 +543,13 @@ resetTitle:'Data saaf kar dein?',resetText:'Saari crew, history aur payday data 
 importTitle:'Backup import kar dein?',importText:'Import karne se is phone ka mojooda data backup file walay data se badal jayega. Pakka?',
 paidAgainTitle:'Dobara paid mark karein?',paidAgainText:d=>'Ye din pehle hi PAID hai ('+d+'). Dobara mark karne se paid time update hoga, paisa do dafa nahi katega. Pakka?',
 unpaidTitle:'Paid hatayein?',unpaidText:'Paid badge hat jayega, din unlock ho jayega aur kata hua advance khata mein wapas aa jayega. Pakka?',
-sheetHead:'HajriDone payment sheet',sheetPay:'pay',sheetTotal:'Total',
+sheetHead:'HajriDone ki payment sheet',sheetPay:'dena hai',sheetTotal:'Kul',
 }};
 const ROLES=['Mason','Helper','Carpenter','Electrician','Plumber','Painter','Worker'];
-const t=(k,...a)=>{const v=L[state.lang][k];return typeof v==='function'?v(...a):v;};
+const resolveArg=(a,lang)=>(a&&typeof a==='object'&&('en' in a)&&('ur' in a))?a[lang]:a;
+const tIn=(lang,k,...a)=>{const v=L[lang][k];const args=a.map(x=>resolveArg(x,lang));
+ return typeof v==='function'?v(...args):v;};
+const t=(k,...a)=>tIn(state.lang,k,...a);
 const roleLabel=r=>L[state.lang].roles[r]||r;
 
 /* ================= state ================= */
@@ -560,8 +563,9 @@ const MONTHS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','N
 const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
  ur:['Itwaar','Peer','Mangal','Budh','Jumeraat','Juma','Hafta']};
 function fmtDate(s){const d=parseDate(s);return DAYS[state.lang][d.getDay()]+', '+d.getDate()+' '+MONTHS[state.lang][d.getMonth()]+' '+d.getFullYear();}
-function fmtDateTime(iso){const d=new Date(iso);let h=d.getHours();const ap=h>=12?'pm':'am';h=h%12||12;
- return d.getDate()+' '+MONTHS[state.lang][d.getMonth()]+', '+h+':'+pad(d.getMinutes())+' '+ap;}
+function fmtDateTime(iso,lang=state.lang){const d=new Date(iso);let h=d.getHours();const ap=h>=12?'pm':'am';h=h%12||12;
+ return d.getDate()+' '+MONTHS[lang][d.getMonth()]+', '+h+':'+pad(d.getMinutes())+' '+ap;}
+const fmtDateTimeBoth=iso=>({en:fmtDateTime(iso,'en'),ur:fmtDateTime(iso,'ur')});
 
 function seedState(){
  const today=todayStr();
@@ -678,19 +682,26 @@ function ledger(w){
 }
 normalizeDays();syncUdhaar();ensureDay(state.selectedDate);save();
 
-/* toast with re-translation */
+/* toast stored in BOTH languages: switching language re-renders the
+   message still on screen immediately, names/amounts included */
 let toastT=null,lastToast=null;
+function paintToast(){
+ if(!lastToast)return;
+ const el=$('toast');el.textContent=lastToast[state.lang];el.classList.add('show');
+}
 function toast(key,...args){
- lastToast={key,args};
- const el=$('toast');el.textContent=t(key,...args);el.classList.add('show');
- clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('show');lastToast=null;},3000);
+ lastToast={key,en:tIn('en',key,...args),ur:tIn('ur',key,...args)};
+ paintToast();
+ clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').classList.remove('show');lastToast=null;},4000);
 }
 window.setDate=date=>{
  if(!date)return;state.selectedDate=date;ensureDay(date);save();renderAll();
 };
 window.toggleLang=()=>{
  state.lang=state.lang==='en'?'ur':'en';save();renderAll();
- if(lastToast)$('toast').textContent=t(lastToast.key,...lastToast.args);
+ if(lastToast){paintToast();
+  clearTimeout(toastT);
+  toastT=setTimeout(()=>{$('toast').classList.remove('show');lastToast=null;},4000);}
  if(confirmState)paintConfirm();
 };
 </script>
@@ -1047,7 +1058,7 @@ function markPaid(){
 window.paidClicked=()=>{
  const day=curDay();
  if(day.paidAt){
-  askConfirm('paidAgainTitle','paidAgainText',[fmtDateTime(day.paidAt)],markPaid);return;}
+  askConfirm('paidAgainTitle','paidAgainText',[fmtDateTimeBoth(day.paidAt)],markPaid);return;}
  if(!day.job||!day.job.done){toast('runFirstMsg');go('payday');return;}
  markPaid();
 };
@@ -1100,5 +1111,5 @@ function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderS
 renderAll();go('dash');
 const _d=curDay();
 if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
-window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v5'};
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v6'};
 </script></body></html>
