@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21312a">
-<title>HajriDone v6 — the agent that finishes payday</title>
+<title>HajriDone v7 — the agent that finishes payday</title>
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
@@ -31,8 +31,10 @@ header{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 10px;
 h1{margin:0;font-family:Georgia,serif;font-size:30px;letter-spacing:.3px;line-height:1}
 h1 span{color:var(--brick)}
 .tag{color:#42534a;font-size:12.5px;margin-top:3px;font-style:italic;font-family:Georgia,serif}
-.langbtn{margin-left:auto;flex:0 0 auto;background:var(--ink);color:var(--cream);border:0;cursor:pointer;
- padding:10px 13px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.3px}
+.langswitch{display:flex;gap:4px;background:#efe5cd;border:1.5px solid var(--line);border-radius:999px;padding:4px;margin-top:11px}
+.langswitch button{flex:1;border:0;background:transparent;color:#42534a;cursor:pointer;min-height:44px;
+ padding:10px 12px;border-radius:999px;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.2px;transition:all .2s}
+.langswitch button.on{background:var(--brick);color:#fff;box-shadow:0 4px 12px rgba(179,64,42,.35)}
 .datebar{display:flex;gap:9px;align-items:center;margin-top:12px;background:var(--paper);border:1.5px solid var(--line);
  border-radius:15px;padding:9px 11px;box-shadow:0 4px 14px rgba(33,49,42,.06)}
 .datebar label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.4px;white-space:nowrap}
@@ -110,11 +112,12 @@ h1 span{color:var(--brick)}
 .wmeta{color:#3d4f44;font-size:13px;margin:2px 0 11px;line-height:1.55}
 .wmeta a{color:var(--green);font-weight:800;text-decoration:none}
 .wcontrols{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
-.seg{display:flex;background:#efe5cd;border-radius:999px;padding:3px}
-.seg button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-family:inherit;
- font-size:13px;font-weight:800;color:#42534a;cursor:pointer;transition:all .2s}
+.seg{display:flex;flex:1 1 100%;background:#efe5cd;border-radius:999px;padding:4px}
+.seg button{flex:1;border:0;background:transparent;padding:12px 10px;min-height:48px;border-radius:999px;font-family:inherit;
+ font-size:14.5px;font-weight:800;color:#42534a;cursor:pointer;transition:all .2s}
 .seg button.on{background:var(--brick);color:#fff;box-shadow:0 4px 10px rgba(179,64,42,.35)}
 .seg button:disabled{opacity:.5;cursor:default}
+.seg button.locked{opacity:.75}
 .advwrap{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px}
 .advwrap span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.4px}
 .adv{width:62px;border:0;outline:0;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);background:transparent;padding:6px 0}
@@ -209,7 +212,7 @@ nav button.on .nic{color:var(--brick)}
 .khata .nums{margin-left:auto;text-align:right;color:#3d4f44;font-weight:700;line-height:1.55;min-width:0;overflow-wrap:break-word}
 .khata .nums .rem{color:var(--brick2);font-weight:900}
 .printhead{display:none}
-@media(max-width:380px){.hero .big{font-size:36px}.seg button{padding:8px 9px;font-size:12.5px}h1{font-size:26px}.btnrow .btn{font-size:13px;padding:13px 6px}.stat .v{font-size:21px;overflow-wrap:break-word}}
+@media(max-width:380px){.hero .big{font-size:36px}.seg button{padding:12px 6px;font-size:14px;min-height:48px}h1{font-size:26px}.btnrow .btn{font-size:13px;padding:13px 6px}.stat .v{font-size:21px;overflow-wrap:break-word}}
 @media print{
  body{background:#fff;padding:0}
  header,nav,.toast,.modalwrap,.no-print{display:none!important}
@@ -225,8 +228,11 @@ nav button.on .nic{color:var(--brick)}
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v6</span></h1><div class="tag" id="tagline"></div></div>
- <button class="langbtn" id="langBtn" onclick="toggleLang()"></button>
+ <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v7</span></h1><div class="tag" id="tagline"></div></div>
+</div>
+<div class="langswitch" role="group" aria-label="Language">
+ <button id="langEn" onclick="setLang('en')"></button>
+ <button id="langUr" onclick="setLang('ur')"></button>
 </div>
 <div class="datebar">
  <label for="datePick" id="dateLabel"></label>
@@ -326,6 +332,7 @@ nav button.on .nic{color:var(--brick)}
   <button class="btn brick full" id="runBtn" style="font-size:17px;padding:17px"></button>
   <button class="btn ghost full hidden" id="stopBtn" style="font-size:16px;padding:16px"></button>
   <button class="btn brick full hidden" id="resumeBtn" style="font-size:17px;padding:17px"></button>
+  <button class="btn ghost full hidden" id="reopenBtn" style="font-size:16px;padding:16px" onclick="askReopen()"></button>
   <p class="note" id="paydayNote"></p>
  </div>
  <div class="card">
@@ -336,7 +343,7 @@ nav button.on .nic{color:var(--brick)}
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="printhead">HajriDone v6</div>
+ <div class="printhead">HajriDone v7</div>
  <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
@@ -436,6 +443,12 @@ copyMsg:'Payment sheet copied ✓',
 paidMsg:'Marked paid ✓ Udhaar ledger updated.',
 unpaidMsg:'Paid removed — the day is unlocked.',
 paidLockMsg:'This day is PAID — remove Paid on the Sheet first, then change it.',
+finalizedLockMsg:"This day's payday is finalized, reopen payday first",
+paidDayLockMsg:'This day is already paid and cannot be changed.',
+reopenBtn:'🔓 Reopen payday',reopenTitle:'Reopen payday?',
+reopenText:'The finalized payday will unlock so you can change attendance and run payday again. This only works before the day is marked Paid.',
+reopenedMsg:'Payday reopened — change attendance and run again ✓',
+finalizedBanner:'✓ Payday finalized for this day. Attendance is locked — reopen payday to change it.',
 paidRunMsg:'This day is PAID — payday will not run again.',
 runFirstMsg:'Run the Payday agent first, then mark paid.',
 crewFirstMsg:'Add the crew first',
@@ -524,6 +537,12 @@ copyMsg:'Payment sheet copy ho gayi ✓',
 paidMsg:'Paid mark ho gaya ✓ Udhaar khata update ho gaya.',
 unpaidMsg:'Paid hata diya — din unlock ho gaya.',
 paidLockMsg:'Ye din PAID hai — pehle Sheet se Paid hatayo, phir badlo.',
+finalizedLockMsg:'Ye din payday final ho gaya hai, pehle payday dobara kholo',
+paidDayLockMsg:'Ye din paid ho gaya hai, ab badal nahi sakta.',
+reopenBtn:'🔓 Payday dobara kholo',reopenTitle:'Payday dobara kholein?',
+reopenText:'Final hua payday unlock ho jayega taake hajri badal kar dobara payday chala sako. Ye sirf Paid mark honay se pehle hota hai.',
+reopenedMsg:'Payday dobara khul gaya — hajri badlo aur dobara chalao ✓',
+finalizedBanner:'✓ Is din ka payday final ho gaya hai. Hajri band hai — badalne ke liye payday dobara kholo.',
 paidRunMsg:'Ye din PAID hai — dobara payday nahi chalega.',
 runFirstMsg:'Pehle Payday agent chalao, phir Paid mark karo.',
 crewFirstMsg:'Pehle crew add karo',
@@ -629,7 +648,15 @@ function ensureDay(date){
   state.workers.forEach(w=>entries[w.id]={day:null,advance:0,otHours:0,udhaarIn:0});
   state.days[date]={date,marked:false,job:null,paidAt:null,paidSnapshot:null,entries};
   syncUdhaar();}
- return state.days[date];
+ const day=state.days[date];
+ /* workers added after this day was created must still appear (not marked),
+    except on a Paid day whose snapshot is frozen */
+ if(!day.paidAt){
+  let added=false;
+  state.workers.forEach(w=>{if(!day.entries[w.id]){
+   day.entries[w.id]={day:null,advance:0,otHours:0,udhaarIn:0};added=true;}});
+  if(added)syncUdhaar();}
+ return day;
 }
 const isFuture=date=>date>todayStr();
 const dayMarked=day=>!!(day&&(day.marked||day.paidAt));
@@ -652,8 +679,9 @@ function rowsFor(date){
    return{w,e:day.entries[r.id]||{day:r.day,advance:r.advance,otHours:r.otHours||0,udhaarIn:r.udhaarIn||0},
     base:r.base,otPay:r.otPay||0,earned:r.earned,due:r.due,pay:r.pay,udhaarOut:r.udhaarOut,cut:r.cut};});
  }
- return state.workers.filter(w=>day.entries[w.id]).map(w=>{
-  const e=day.entries[w.id];return{w,e,...calc(w,e)};});
+ return state.workers.map(w=>{
+  const e=day.entries[w.id]||{day:null,advance:0,otHours:0,udhaarIn:0};
+  return{w,e,...calc(w,e)};});
 }
 function dayTotal(date){
  const day=state.days[date];
@@ -680,7 +708,9 @@ function ledger(w){
    const r=day.paidSnapshot.rows.find(x=>x.id===w.id);if(r)cut+=r.cut;}});
  return{taken,cut,remaining:Math.max(0,taken-cut)};
 }
-normalizeDays();syncUdhaar();ensureDay(state.selectedDate);save();
+normalizeDays();
+if(state.selectedDate<todayStr())state.selectedDate=todayStr();
+syncUdhaar();ensureDay(state.selectedDate);save();
 
 /* toast stored in BOTH languages: switching language re-renders the
    message still on screen immediately, names/amounts included */
@@ -697,13 +727,15 @@ function toast(key,...args){
 window.setDate=date=>{
  if(!date)return;state.selectedDate=date;ensureDay(date);save();renderAll();
 };
-window.toggleLang=()=>{
- state.lang=state.lang==='en'?'ur':'en';save();renderAll();
+window.setLang=lang=>{
+ if(state.lang===lang)return;
+ state.lang=lang;save();renderAll();
  if(lastToast){paintToast();
   clearTimeout(toastT);
   toastT=setTimeout(()=>{$('toast').classList.remove('show');lastToast=null;},4000);}
  if(confirmState)paintConfirm();
 };
+window.toggleLang=()=>setLang(state.lang==='en'?'ur':'en');
 </script>
 
 <script>
@@ -721,7 +753,12 @@ document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>go(b.dat
 function applyStatic(){
  document.documentElement.lang=state.lang==='ur'?'ur':'en';
  $('tagline').textContent=t('tagline');
- $('langBtn').textContent=t('langBtn');
+ $('langEn').textContent=(state.lang==='en'?'✓ ':'')+'English';
+ $('langUr').textContent=(state.lang==='ur'?'✓ ':'')+'Roman Urdu';
+ $('langEn').classList.toggle('on',state.lang==='en');
+ $('langUr').classList.toggle('on',state.lang==='ur');
+ $('langEn').setAttribute('aria-pressed',state.lang==='en');
+ $('langUr').setAttribute('aria-pressed',state.lang==='ur');
  $('dateLabel').textContent=t('date');
  $('todayBtn').textContent=t('today');
  $('datePick').value=state.selectedDate;
@@ -749,7 +786,7 @@ function applyStatic(){
  $('dataTitle').textContent=t('dataTitle');$('dataHint').textContent=t('dataHint');
  $('exportBtn').textContent=t('exportBtn');$('importBtn').textContent=t('importBtn');$('resetBtn').textContent=t('resetBtn');
  $('paydayTitle').textContent=t('paydayTitle');$('paydaySub').textContent=t('paydaySub');
- $('runBtn').textContent=t('runBtn');$('stopBtn').textContent=t('stopBtn');$('resumeBtn').textContent=t('resumeBtn');
+ $('runBtn').textContent=t('runBtn');$('stopBtn').textContent=t('stopBtn');$('resumeBtn').textContent=t('resumeBtn');$('reopenBtn').textContent=t('reopenBtn');
  $('paydayNote').textContent=t('paydayNote');
  $('stepsTitle').textContent=t('stepsTitle');$('stepsHint').textContent=t('stepsHint');
  $('sheetTitle').textContent=t('sheetTitle');$('sheetSub').textContent=t('sheetSub');
@@ -821,10 +858,12 @@ function renderDash(){
 
 /* ================= crew ================= */
 function renderCrew(){
- const day=curDay(),locked=!!day.paidAt,future=isFuture(state.selectedDate);
+ const day=curDay(),paid=!!day.paidAt,finalized=!!(day.job&&day.job.done),locked=paid||finalized,future=isFuture(state.selectedDate);
  const q=searchQ.trim().toLowerCase();
  const rows=rowsFor(state.selectedDate).filter(r=>!q||r.w.name.toLowerCase().includes(q)||roleLabel(r.w.role).toLowerCase().includes(q)||r.w.role.toLowerCase().includes(q));
- const banner=(!dayMarked(day)&&state.workers.length)
+ const banner=paid?`<div class="runbanner">${esc(t('paidBanner',fmtDateTime(day.paidAt)))}</div>`
+  :finalized?`<div class="runbanner">${esc(t('finalizedBanner'))}<div style="margin-top:10px"><button class="btn ghost full" onclick="askReopen()">${esc(t('reopenBtn'))}</button></div></div>`
+  :(!dayMarked(day)&&state.workers.length)
   ?`<div class="notmarked">⚠ ${esc(t('notMarked'))} — Rs 0<br><small>${esc(future?t('futureDay'):t('notMarkedSub'))}</small></div>`:'';
  $('crew').innerHTML=banner+rows.map((r,i)=>{
   const w=r.w,e=r.e,l=ledger(w);
@@ -838,9 +877,9 @@ function renderCrew(){
     ${r.otPay>0?'<br><span class="otline">'+esc(t('otLine',e.otHours,rs(w.otRate),rs(r.otPay)))+'</span>':''}
     ${r.udhaarOut>0?'<br><span class="udhaar">'+esc(t('udhaarNext',rs(r.udhaarOut)))+'</span>':''}</div>
    <div class="wcontrols">
-    <div class="seg">${[[1,t('present')],[0.5,t('half')],[0,t('absent')]].map(([v,lab])=>`<button class="${e.day===v?'on':''}" ${locked||future?'disabled':''} onclick="setDay('${w.id}',${v})">${esc(lab)}</button>`).join('')}</div>
-    <label class="advwrap"><span>${esc(t('advLabel'))}</span><input class="adv" type="number" inputmode="numeric" min="0" value="${e.advance}" ${locked||future?'disabled':''} onchange="setAdv('${w.id}',this.value)" aria-label="Advance ${esc(w.name)}"></label>
-    <label class="advwrap"><span>${esc(t('otLabel'))}</span><input class="adv" type="number" inputmode="decimal" min="0" step="0.5" value="${e.otHours||0}" ${locked||future?'disabled':''} onchange="setOt('${w.id}',this.value)" aria-label="Overtime ${esc(w.name)}"></label>
+    <div class="seg">${[[1,t('present')],[0.5,t('half')],[0,t('absent')]].map(([v,lab])=>`<button class="${e.day===v?'on':''}${locked?' locked':''}" aria-pressed="${e.day===v}" onclick="setDay('${w.id}',${v})">${esc(lab)}</button>`).join('')}</div>
+    <label class="advwrap"><span>${esc(t('advLabel'))}</span><input class="adv" type="number" inputmode="numeric" min="0" value="${e.advance}" onchange="setAdv('${w.id}',this.value)" aria-label="Advance ${esc(w.name)}"></label>
+    <label class="advwrap"><span>${esc(t('otLabel'))}</span><input class="adv" type="number" inputmode="decimal" min="0" step="0.5" value="${e.otHours||0}" onchange="setOt('${w.id}',this.value)" aria-label="Overtime ${esc(w.name)}"></label>
    </div>
    <div class="ledgerline">${esc(t('ledgerLine',rs(l.taken),rs(l.cut),rs(l.remaining)))}</div>
    <div class="wactions"><button onclick="openEdit('${w.id}')">${esc(t('edit'))}</button><button class="del" onclick="askDelete('${w.id}')">${esc(t('del'))}</button></div>
@@ -849,19 +888,22 @@ function renderCrew(){
 }
 function touchDay(){const day=curDay();if(!day.paidAt)day.job=null;syncUdhaar();save();renderAll();}
 window.setDay=(id,v)=>{const day=curDay();
- if(day.paidAt){toast('paidLockMsg');return;}
+ if(day.paidAt){toast('paidDayLockMsg');return;}
+ if(day.job&&day.job.done){toast('finalizedLockMsg');return;}
  if(isFuture(state.selectedDate)){toast('futureMsg');return;}
  if(!day.entries[id])day.entries[id]={day:null,advance:0,otHours:0,udhaarIn:0};
  day.entries[id].day=v;day.marked=true;touchDay();};
 window.setAdv=(id,v)=>{
- const day=curDay();if(day.paidAt){toast('paidLockMsg');renderAll();return;}
+ const day=curDay();if(day.paidAt){toast('paidDayLockMsg');renderAll();return;}
+ if(day.job&&day.job.done){toast('finalizedLockMsg');renderAll();return;}
  if(isFuture(state.selectedDate)){toast('futureMsg');renderAll();return;}
  const raw=String(v).trim(),n=Number(raw);
  if(raw===''||!isFinite(n)||n<0){toast('advNegMsg');renderAll();return;}
  if(!day.entries[id])day.entries[id]={day:null,advance:0,otHours:0,udhaarIn:0};
  day.entries[id].advance=n;if(n>0)day.marked=true;touchDay();};
 window.setOt=(id,v)=>{
- const day=curDay();if(day.paidAt){toast('paidLockMsg');renderAll();return;}
+ const day=curDay();if(day.paidAt){toast('paidDayLockMsg');renderAll();return;}
+ if(day.job&&day.job.done){toast('finalizedLockMsg');renderAll();return;}
  if(isFuture(state.selectedDate)){toast('futureMsg');renderAll();return;}
  const raw=String(v).trim(),n=Number(raw);
  if(raw===''||!isFinite(n)||n<0){toast('otNegMsg');renderAll();return;}
@@ -906,7 +948,7 @@ $('editSave').onclick=()=>{
  if(raw===''||!validRate(rate)){toast('rateMsg');return;}
  if(!isFinite(otRate)||otRate<0){toast('otNegMsg');return;}
  Object.assign(w,{name,role:$('editRole').value,rate,phone:$('editPhone').value.trim(),otRate});
- const day=curDay();if(!day.paidAt)day.job=null;
+ const day=curDay();if(!day.paidAt&&!(day.job&&day.job.done))day.job=null;
  syncUdhaar();save();
  $('editWrap').classList.remove('show');editId=null;renderAll();toast('updatedMsg',name);};
 $('resetBtn').onclick=()=>askConfirm('resetTitle','resetText',[],()=>{
@@ -918,8 +960,9 @@ function doAdd(name,role,rate,phone,otRate){
  const id='w'+Date.now(),day=curDay(),locked=!!day.paidAt;
  state.workers.push({id,name,role,rate,phone,otRate});
  if(!locked){
-  day.entries[id]={day:dayMarked(day)&&!isFuture(state.selectedDate)?1:null,advance:0,otHours:0,udhaarIn:0};
-  day.job=null;}
+  const finalized=!!(day.job&&day.job.done);
+  day.entries[id]={day:(!finalized&&dayMarked(day)&&!isFuture(state.selectedDate))?1:null,advance:0,otHours:0,udhaarIn:0};
+  if(!finalized)day.job=null;}
  syncUdhaar();save();
  $('newName').value='';$('newRate').value='';$('newPhone').value='';$('newOtRate').value='';
  renderAll();
@@ -982,7 +1025,8 @@ function renderJob(){
  $('progLabel').textContent=!j?t('ready'):j.done?t('finished'):timer?t('running',j.step+1):t('paused',j.step+1);
  $('orb').classList.toggle('running',!!timer);
  $('orbCore').textContent=j&&j.done?'✓':'H';
- $('runBtn').classList.toggle('hidden',!!j&&!j.done);
+ $('runBtn').classList.toggle('hidden',(!!j&&!j.done)||(!!j&&j.done&&!day.paidAt));
+ $('reopenBtn').classList.toggle('hidden',!(j&&j.done&&!day.paidAt));
  $('stopBtn').classList.toggle('hidden',!timer);
  $('resumeBtn').classList.toggle('hidden',!(j&&!j.done&&!timer));
 }
@@ -1029,6 +1073,15 @@ $('stopBtn').onclick=()=>{const day=curDay();stopTimer();
 $('resumeBtn').onclick=()=>{const day=curDay();
  if(day.job)day.job.trace.push('▶ RESUMED from checkpoint step '+(day.job.step+1)+' — no step repeated');
  save();startTimer();};
+
+window.askReopen=()=>{
+ const day=curDay();
+ if(day.paidAt){toast('paidDayLockMsg');return;}
+ if(!day.job||!day.job.done)return;
+ askConfirm('reopenTitle','reopenText',[],()=>{
+  const d=curDay();if(d.paidAt){toast('paidDayLockMsg');return;}
+  d.job=null;syncUdhaar();save();renderAll();toast('reopenedMsg');go('crew');});
+};
 
 /* ================= sheet ================= */
 function sheetText(){
@@ -1099,7 +1152,8 @@ function renderSheet(){
      ?`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidAgainBtn'))}</button>`
      :`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidBtn'))}</button>`}
   </div>
-  ${day.paidAt?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="unpaidClicked()">${esc(t('unpaidBtn'))}</button></div>`:''}
+  ${day.paidAt?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="unpaidClicked()">${esc(t('unpaidBtn'))}</button></div>`
+   :(j&&j.done?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="askReopen()">${esc(t('reopenBtn'))}</button></div>`:'')}
  </div>`;
  $('copyBtn').onclick=async()=>{
   try{await navigator.clipboard.writeText(sheetText());toast('copyMsg');}
@@ -1111,5 +1165,5 @@ function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderS
 renderAll();go('dash');
 const _d=curDay();
 if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
-window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v6'};
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v7'};
 </script></body></html>
