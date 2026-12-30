@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21312a">
-<title>HajriDone v7 — the agent that finishes payday</title>
+<title>HajriDone v8 — the agent that finishes payday</title>
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
@@ -182,10 +182,10 @@ nav button{flex:1;border:0;background:transparent;color:#b9c8ba;font-family:inhe
 nav button .nic{display:block;font-size:20px;line-height:1.15;margin-bottom:2px}
 nav button.on{background:var(--cream);color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 nav button.on .nic{color:var(--brick)}
-.toast{position:fixed;left:50%;top:calc(86px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-16px);z-index:80;background:var(--ink);color:#fdf6e7;
- padding:13px 19px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;
- box-shadow:var(--shadow);max-width:calc(100% - 40px);text-align:center}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:auto;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:80;background:var(--ink);color:#fdf6e7;
+ padding:13px 19px;border-radius:14px;font-weight:800;font-size:14px;line-height:1.45;opacity:0;pointer-events:none;transition:all .3s;cursor:pointer;
+ box-shadow:var(--shadow);width:max-content;max-width:min(504px,calc(100% - 32px));text-align:center;overflow-wrap:break-word;white-space:normal}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .wactions{display:flex;gap:8px;margin-top:11px}
 .wactions button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer}
 .wactions button.del{color:var(--brick2);border-color:#e8c4bb}
@@ -228,7 +228,7 @@ nav button.on .nic{color:var(--brick)}
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v7</span></h1><div class="tag" id="tagline"></div></div>
+ <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v8</span></h1><div class="tag" id="tagline"></div></div>
 </div>
 <div class="langswitch" role="group" aria-label="Language">
  <button id="langEn" onclick="setLang('en')"></button>
@@ -332,7 +332,7 @@ nav button.on .nic{color:var(--brick)}
   <button class="btn brick full" id="runBtn" style="font-size:17px;padding:17px"></button>
   <button class="btn ghost full hidden" id="stopBtn" style="font-size:16px;padding:16px"></button>
   <button class="btn brick full hidden" id="resumeBtn" style="font-size:17px;padding:17px"></button>
-  <button class="btn ghost full hidden" id="reopenBtn" style="font-size:16px;padding:16px" onclick="askReopen()"></button>
+  <button class="btn ghost full hidden" id="reopenBtn" style="font-size:16px;padding:16px" onclick="askUnlock()"></button>
   <p class="note" id="paydayNote"></p>
  </div>
  <div class="card">
@@ -343,7 +343,7 @@ nav button.on .nic{color:var(--brick)}
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="printhead">HajriDone v7</div>
+ <div class="printhead">HajriDone v8</div>
  <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
@@ -423,7 +423,7 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — run the agent to 
 workersWord:n=>n+' worker'+(n===1?'':'s'),
 earnedWord:'earned',advanceWord:'advance',totalLabel:'Total to pay',
 copyBtn:'📋 Copy payment sheet',waBtn:'💬 Send on WhatsApp',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Mark paid',paidAgainBtn:'Mark paid again',unpaidBtn:'Remove paid (unlock)',
+paidBtn:'✅ Mark paid',paidAgainBtn:'Mark paid again',unpaidBtn:'Remove paid (unlock)',unlockPaidBtn:'🔓 Unlock paid day',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet is empty',sheetEmptySub:'Add crew, then run payday.',
 editTitle:'Edit worker',editSub:'Change name, role, daily rate, phone and overtime rate. Rate must be more than 0.',
 cancel:'Cancel',saveBtn:'Save',
@@ -442,7 +442,7 @@ resetMsg:'Data cleared ✓ Add a new crew.',
 copyMsg:'Payment sheet copied ✓',
 paidMsg:'Marked paid ✓ Udhaar ledger updated.',
 unpaidMsg:'Paid removed — the day is unlocked.',
-paidLockMsg:'This day is PAID — remove Paid on the Sheet first, then change it.',
+paidLockMsg:'This day is PAID and locked — unlock it from the Crew banner first, then change it.',
 finalizedLockMsg:"This day's payday is finalized, reopen payday first",
 paidDayLockMsg:'This day is already paid and cannot be changed.',
 reopenBtn:'🔓 Reopen payday',reopenTitle:'Reopen payday?',
@@ -518,7 +518,7 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — final karne ke li
 workersWord:n=>n+' mazdoor',
 earnedWord:'kamai',advanceWord:'advance',totalLabel:'Kul dena hai',
 copyBtn:'📋 Payment sheet copy karo',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',
+paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',unlockPaidBtn:'🔓 Paid unlock karo',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet khali hai',sheetEmptySub:'Crew add karo, phir payday chalao.',
 editTitle:'Mazdoor badlo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
 cancel:'Rehne do',saveBtn:'Save karo',
@@ -536,7 +536,7 @@ resetMsg:'Data saaf ho gaya ✓ Nayi crew add karo.',
 copyMsg:'Payment sheet copy ho gayi ✓',
 paidMsg:'Paid mark ho gaya ✓ Udhaar khata update ho gaya.',
 unpaidMsg:'Paid hata diya — din unlock ho gaya.',
-paidLockMsg:'Ye din PAID hai — pehle Sheet se Paid hatayo, phir badlo.',
+paidLockMsg:'Ye din PAID aur band hai — pehle Crew banner se unlock karo, phir badlo.',
 finalizedLockMsg:'Ye din payday final ho gaya hai, pehle payday dobara kholo',
 paidDayLockMsg:'Ye din paid ho gaya hai, ab badal nahi sakta.',
 reopenBtn:'🔓 Payday dobara kholo',reopenTitle:'Payday dobara kholein?',
@@ -719,20 +719,20 @@ function paintToast(){
  if(!lastToast)return;
  const el=$('toast');el.textContent=lastToast[state.lang];el.classList.add('show');
 }
+function dismissToast(){clearTimeout(toastT);$('toast').classList.remove('show');lastToast=null;}
+function armToast(){clearTimeout(toastT);toastT=setTimeout(dismissToast,3000);}
 function toast(key,...args){
  lastToast={key,en:tIn('en',key,...args),ur:tIn('ur',key,...args)};
- paintToast();
- clearTimeout(toastT);toastT=setTimeout(()=>{$('toast').classList.remove('show');lastToast=null;},4000);
+ paintToast();armToast();
 }
+$('toast').onclick=dismissToast;
 window.setDate=date=>{
  if(!date)return;state.selectedDate=date;ensureDay(date);save();renderAll();
 };
 window.setLang=lang=>{
  if(state.lang===lang)return;
  state.lang=lang;save();renderAll();
- if(lastToast){paintToast();
-  clearTimeout(toastT);
-  toastT=setTimeout(()=>{$('toast').classList.remove('show');lastToast=null;},4000);}
+ if(lastToast){paintToast();armToast();}
  if(confirmState)paintConfirm();
 };
 window.toggleLang=()=>setLang(state.lang==='en'?'ur':'en');
@@ -861,8 +861,8 @@ function renderCrew(){
  const day=curDay(),paid=!!day.paidAt,finalized=!!(day.job&&day.job.done),locked=paid||finalized,future=isFuture(state.selectedDate);
  const q=searchQ.trim().toLowerCase();
  const rows=rowsFor(state.selectedDate).filter(r=>!q||r.w.name.toLowerCase().includes(q)||roleLabel(r.w.role).toLowerCase().includes(q)||r.w.role.toLowerCase().includes(q));
- const banner=paid?`<div class="runbanner">${esc(t('paidBanner',fmtDateTime(day.paidAt)))}</div>`
-  :finalized?`<div class="runbanner">${esc(t('finalizedBanner'))}<div style="margin-top:10px"><button class="btn ghost full" onclick="askReopen()">${esc(t('reopenBtn'))}</button></div></div>`
+ const banner=paid?`<div class="runbanner">${esc(t('paidBanner',fmtDateTime(day.paidAt)))}<div style="margin-top:10px"><button class="btn brick full" id="crewUnlockBtn" style="font-size:16px;padding:16px" onclick="askUnlock()">${esc(t('unlockPaidBtn'))}</button></div></div>`
+  :finalized?`<div class="runbanner">${esc(t('finalizedBanner'))}<div style="margin-top:10px"><button class="btn brick full" id="crewUnlockBtn" style="font-size:16px;padding:16px" onclick="askUnlock()">${esc(t('reopenBtn'))}</button></div></div>`
   :(!dayMarked(day)&&state.workers.length)
   ?`<div class="notmarked">⚠ ${esc(t('notMarked'))} — Rs 0<br><small>${esc(future?t('futureDay'):t('notMarkedSub'))}</small></div>`:'';
  $('crew').innerHTML=banner+rows.map((r,i)=>{
@@ -1026,7 +1026,8 @@ function renderJob(){
  $('orb').classList.toggle('running',!!timer);
  $('orbCore').textContent=j&&j.done?'✓':'H';
  $('runBtn').classList.toggle('hidden',(!!j&&!j.done)||(!!j&&j.done&&!day.paidAt));
- $('reopenBtn').classList.toggle('hidden',!(j&&j.done&&!day.paidAt));
+ $('reopenBtn').classList.toggle('hidden',!(day.paidAt||(j&&j.done)));
+ $('reopenBtn').textContent=day.paidAt?t('unlockPaidBtn'):t('reopenBtn');
  $('stopBtn').classList.toggle('hidden',!timer);
  $('resumeBtn').classList.toggle('hidden',!(j&&!j.done&&!timer));
 }
@@ -1074,14 +1075,19 @@ $('resumeBtn').onclick=()=>{const day=curDay();
  if(day.job)day.job.trace.push('▶ RESUMED from checkpoint step '+(day.job.step+1)+' — no step repeated');
  save();startTimer();};
 
-window.askReopen=()=>{
+window.askUnlock=()=>{
  const day=curDay();
- if(day.paidAt){toast('paidDayLockMsg');return;}
+ if(day.paidAt){
+  askConfirm('unpaidTitle','unpaidText',[],()=>{
+   const d=curDay();d.paidAt=null;d.paidSnapshot=null;d.job=null;
+   syncUdhaar();save();renderAll();toast('unpaidMsg');go('crew');});
+  return;}
  if(!day.job||!day.job.done)return;
  askConfirm('reopenTitle','reopenText',[],()=>{
-  const d=curDay();if(d.paidAt){toast('paidDayLockMsg');return;}
+  const d=curDay();if(d.paidAt)return;
   d.job=null;syncUdhaar();save();renderAll();toast('reopenedMsg');go('crew');});
 };
+window.askReopen=()=>askUnlock();
 
 /* ================= sheet ================= */
 function sheetText(){
@@ -1115,11 +1121,7 @@ window.paidClicked=()=>{
  if(!day.job||!day.job.done){toast('runFirstMsg');go('payday');return;}
  markPaid();
 };
-window.unpaidClicked=()=>{
- askConfirm('unpaidTitle','unpaidText',[],()=>{
-  const day=curDay();day.paidAt=null;day.paidSnapshot=null;
-  syncUdhaar();save();renderAll();toast('unpaidMsg');});
-};
+window.unpaidClicked=()=>askUnlock();
 function renderSheet(){
  const day=curDay(),j=day.job,rows=rowsFor(state.selectedDate),total=rows.reduce((a,r)=>a+r.pay,0);
  if(!dayMarked(day)&&state.workers.length){
@@ -1152,8 +1154,6 @@ function renderSheet(){
      ?`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidAgainBtn'))}</button>`
      :`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidBtn'))}</button>`}
   </div>
-  ${day.paidAt?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="unpaidClicked()">${esc(t('unpaidBtn'))}</button></div>`
-   :(j&&j.done?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="askReopen()">${esc(t('reopenBtn'))}</button></div>`:'')}
  </div>`;
  $('copyBtn').onclick=async()=>{
   try{await navigator.clipboard.writeText(sheetText());toast('copyMsg');}
@@ -1165,5 +1165,5 @@ function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderS
 renderAll();go('dash');
 const _d=curDay();
 if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
-window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v7'};
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v8'};
 </script></body></html>
