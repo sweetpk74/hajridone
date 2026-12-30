@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21312a">
-<title>HajriDone v9 — the agent that finishes payday</title>
+<title>HajriDone v10 — the agent that finishes payday</title>
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
@@ -229,7 +229,7 @@ nav button.on .nic{color:var(--brick)}
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v9</span></h1><div class="tag" id="tagline"></div></div>
+ <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v10</span></h1><div class="tag" id="tagline"></div></div>
 </div>
 <div class="langswitch" role="group" aria-label="Language">
  <button id="langEn" onclick="setLang('en')"></button>
@@ -344,7 +344,7 @@ nav button.on .nic{color:var(--brick)}
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="printhead">HajriDone v9</div>
+ <div class="printhead">HajriDone v10</div>
  <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
@@ -424,7 +424,10 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — run the agent to 
 workersWord:n=>n+' worker'+(n===1?'':'s'),
 earnedWord:'earned',advanceWord:'advance',totalLabel:'Total to pay',
 copyBtn:'📋 Copy payment sheet',waBtn:'💬 Send on WhatsApp',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Mark paid',paidDoneBtn:'✓ Already paid',paidHint:'Made a mistake? Unlock it from the Crew tab',unpaidBtn:'Remove paid (unlock)',unlockPaidBtn:'🔓 Unlock paid day',
+paidBtn:'✅ Mark paid',paidDoneBtn:'✓ Already paid',
+paidConfirmTitle:'Mark paid?',
+paidConfirmText:(d,n,total)=>`Mark ${d} as paid? ${n} worker${n===1?'':'s'}, total ${total}. Attendance will be locked.`,
+paidConfirmYes:'Yes, mark paid',paidConfirmNo:'Cancel',paidHint:'Made a mistake? Unlock it from the Crew tab',unpaidBtn:'Remove paid (unlock)',unlockPaidBtn:'🔓 Unlock paid day',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet is empty',sheetEmptySub:'Add crew, then run payday.',
 editTitle:'Edit worker',editSub:'Change name, role, daily rate, phone and overtime rate. Rate must be more than 0.',
 cancel:'Cancel',saveBtn:'Save',
@@ -518,7 +521,10 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — final karne ke li
 workersWord:n=>n+' mazdoor',
 earnedWord:'kamai',advanceWord:'advance',totalLabel:'Kul dena hai',
 copyBtn:'📋 Payment sheet copy karo',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Paid kar diya',paidDoneBtn:'✓ Paid ho gaya',paidHint:'Galti ho gayi? Crew mein ja kar Paid unlock karo',unpaidBtn:'Paid hatayo (unlock)',unlockPaidBtn:'🔓 Paid unlock karo',
+paidBtn:'✅ Paid kar diya',paidDoneBtn:'✓ Paid ho gaya',
+paidConfirmTitle:'Paid mark kar dein?',
+paidConfirmText:(d,n,total)=>`${d} ke paisay de diye? ${n} mazdoor, kul ${total}. Paid mark karne se hajri lock ho jayegi.`,
+paidConfirmYes:'Haan, Paid karo',paidConfirmNo:'Nahi',paidHint:'Galti ho gayi? Crew mein ja kar Paid unlock karo',unpaidBtn:'Paid hatayo (unlock)',unlockPaidBtn:'🔓 Paid unlock karo',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet khali hai',sheetEmptySub:'Crew add karo, phir payday chalao.',
 editTitle:'Mazdoor badlo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
 cancel:'Rehne do',saveBtn:'Save karo',
@@ -793,7 +799,8 @@ function applyStatic(){
  $('editName').placeholder=t('namePh');$('editRate').placeholder=t('ratePh');
  $('editPhone').placeholder=t('phonePh');$('editOtRate').placeholder=t('otRatePh');
  $('editCancel').textContent=t('cancel');$('editSave').textContent=t('saveBtn');
- $('confirmNo').textContent=t('confirmNo');$('confirmYes').textContent=t('confirmYes');
+ if(confirmState)paintConfirm();
+ else{$('confirmNo').textContent=t('confirmNo');$('confirmYes').textContent=t('confirmYes');}
  ['newRole','editRole'].forEach(id=>{
   const sel=$(id),val=sel.value||'Mason';
   sel.innerHTML=ROLES.map(r=>`<option value="${r}">${esc(roleLabel(r))}</option>`).join('');
@@ -913,15 +920,16 @@ window.setOt=(id,v)=>{
 
 /* confirm modal (re-translatable) */
 let confirmState=null;
-function askConfirm(titleKey,textKey,textArgs,cb){
- confirmState={titleKey,textKey,textArgs,cb};paintConfirm();
+function askConfirm(titleKey,textKey,textArgs,cb,opts){
+ confirmState={titleKey,textKey,textArgs,cb,yesKey:(opts&&opts.yesKey)||'confirmYes',noKey:(opts&&opts.noKey)||'confirmNo'};paintConfirm();
  $('confirmWrap').classList.add('show');
 }
 function paintConfirm(){
  if(!confirmState)return;
  $('confirmTitle').textContent=t(confirmState.titleKey);
  $('confirmText').textContent=t(confirmState.textKey,...(confirmState.textArgs||[]));
- $('confirmNo').textContent=t('confirmNo');$('confirmYes').textContent=t('confirmYes');
+ $('confirmNo').textContent=t(confirmState.noKey||'confirmNo');
+ $('confirmYes').textContent=t(confirmState.yesKey||'confirmYes');
 }
 $('confirmNo').onclick=()=>{$('confirmWrap').classList.remove('show');confirmState=null;};
 $('confirmYes').onclick=()=>{$('confirmWrap').classList.remove('show');
@@ -1117,7 +1125,14 @@ window.paidClicked=()=>{
  const day=curDay();
  if(day.paidAt){toast('paidLockMsg');return;}
  if(!day.job||!day.job.done){toast('runFirstMsg');go('payday');return;}
- markPaid();
+ const rows=rowsFor(state.selectedDate),total=rows.reduce((a,r)=>a+r.pay,0);
+ const[y,m,d]=state.selectedDate.split('-');
+ askConfirm('paidConfirmTitle','paidConfirmText',
+  [d+'/'+m+'/'+y,rows.length,rs(total)],
+  ()=>{const dd=curDay();
+   if(dd.paidAt||!dd.job||!dd.job.done)return;
+   markPaid();},
+  {yesKey:'paidConfirmYes',noKey:'paidConfirmNo'});
 };
 window.unpaidClicked=()=>askUnlock();
 function renderSheet(){
@@ -1164,5 +1179,5 @@ function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderS
 renderAll();go('dash');
 const _d=curDay();
 if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
-window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v9'};
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v10'};
 </script></body></html>
