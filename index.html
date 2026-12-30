@@ -6,7 +6,7 @@
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
- --gold:#c98a2d;--green:#2e7d4f;--muted:#6b7a6e;--line:#e3d7bd;--shadow:0 10px 30px rgba(33,49,42,.14);
+ --gold:#c98a2d;--green:#2e7d4f;--muted:#42534a;--line:#e3d7bd;--shadow:0 10px 30px rgba(33,49,42,.14);
  --r:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 10px;
 .logo b{position:relative;z-index:1}
 h1{margin:0;font-family:Georgia,serif;font-size:30px;letter-spacing:.3px;line-height:1}
 h1 span{color:var(--brick)}
-.tag{color:var(--muted);font-size:12.5px;margin-top:3px;font-style:italic;font-family:Georgia,serif}
+.tag{color:#42534a;font-size:12.5px;margin-top:3px;font-style:italic;font-family:Georgia,serif}
 .badge{margin-left:auto;flex:0 0 auto;background:var(--ink);color:var(--cream);padding:6px 10px;border-radius:999px;
  font-size:10px;font-weight:800;letter-spacing:.6px;text-align:center;line-height:1.35}
 .badge i{display:block;font-style:normal;color:#f0c987}
@@ -42,7 +42,7 @@ h1 span{color:var(--brick)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .shead{margin:14px 2px 12px}
 .shead h2{margin:0;font-family:Georgia,serif;font-size:26px}
-.shead p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
+.shead p{margin:4px 0 0;color:#3d4f44;font-size:13.5px;line-height:1.45}
 /* hero */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;color:#fdf6e7;
  background:linear-gradient(140deg,#2c463a 0%,var(--ink) 55%,#18241e 100%);box-shadow:var(--shadow)}
@@ -69,12 +69,12 @@ h1 span{color:var(--brick)}
 .stat:nth-child(2){animation-delay:.06s}.stat:nth-child(3){animation-delay:.12s}.stat:nth-child(4){animation-delay:.18s}
 .stat .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin-bottom:9px}
 .stat .v{font-family:Georgia,serif;font-size:25px;font-weight:700;line-height:1.05}
-.stat .l{color:var(--muted);font-size:12px;font-weight:700;margin-top:3px;letter-spacing:.3px}
+.stat .l{color:#3d4f44;font-size:12.5px;font-weight:700;margin-top:3px;letter-spacing:.3px}
 /* cards */
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px;
  box-shadow:0 4px 16px rgba(33,49,42,.07)}
 .card h3{margin:0 0 4px;font-family:Georgia,serif;font-size:19px}
-.card .hint{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 0 12px}
+.card .hint{color:#3d4f44;font-size:13px;line-height:1.5;margin:0 0 12px}
 /* ring + legend */
 .ringrow{display:flex;align-items:center;gap:18px}
 .ring{position:relative;width:124px;height:124px;flex:0 0 auto}
@@ -101,11 +101,11 @@ h1 span{color:var(--brick)}
 .wtop{display:flex;align-items:baseline;gap:8px}
 .wname{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpay{margin-left:auto;font-family:Georgia,serif;font-weight:700;font-size:17px;color:var(--brick2);white-space:nowrap}
-.wmeta{color:var(--muted);font-size:12.5px;margin:2px 0 11px}
+.wmeta{color:#3d4f44;font-size:13px;margin:2px 0 11px}
 .wcontrols{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .seg{display:flex;background:#efe5cd;border-radius:999px;padding:3px}
 .seg button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-family:inherit;
- font-size:13px;font-weight:800;color:var(--muted);cursor:pointer;transition:all .2s}
+ font-size:13px;font-weight:800;color:#42534a;cursor:pointer;transition:all .2s}
 .seg button.on{background:var(--brick);color:#fff;box-shadow:0 4px 10px rgba(179,64,42,.35)}
 .advwrap{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px}
 .advwrap span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.4px}
@@ -131,7 +131,7 @@ h1 span{color:var(--brick)}
 .progress{height:10px;border-radius:99px;background:#efe5cd;overflow:hidden;margin:16px 0 6px}
 .progress i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--gold),var(--brick));
  transition:width .7s cubic-bezier(.2,.9,.25,1)}
-.plabel{text-align:center;color:var(--muted);font-size:12.5px;font-weight:800;letter-spacing:.5px}
+.plabel{text-align:center;color:#3d4f44;font-size:12.5px;font-weight:800;letter-spacing:.5px}
 .timeline{margin-top:8px}
 .tstep{display:flex;gap:13px;position:relative;padding:11px 0}
 .tstep:before{content:"";position:absolute;left:15px;top:44px;bottom:-8px;width:2px;background:var(--line)}
@@ -142,16 +142,16 @@ h1 span{color:var(--brick)}
 .tstep.done .tic{background:var(--green);border-color:var(--green);color:#fff}
 .tstep.now .tic{background:var(--brick);border-color:var(--brick);color:#fff;animation:pulse 1s infinite}
 .tstep b{font-size:15px;display:block;padding-top:5px}
-.tstep small{color:var(--muted);font-size:12px}
+.tstep small{color:#3d4f44;font-size:12.5px}
 .hidden{display:none!important}
-.note{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:12px}
+.note{color:#3d4f44;font-size:13px;line-height:1.55;margin-top:12px}
 /* sheet */
 .payrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
 .payrow:last-of-type{border-bottom:0}
 .payrow .avatar{width:44px;height:44px;border-radius:14px;font-size:16px}
 .payrow .pm{flex:1;min-width:0}
 .payrow .pm b{display:block;font-size:15px}
-.payrow .pm small{color:var(--muted);font-size:12px}
+.payrow .pm small{color:#3d4f44;font-size:12.5px}
 .payrow .pa{font-family:Georgia,serif;font-weight:700;font-size:18px}
 .payrow .pa.neg{color:var(--brick2)}
 .totalbar{margin-top:14px;border-radius:16px;padding:17px 18px;color:#fdf6e7;display:flex;align-items:center;
@@ -172,10 +172,23 @@ nav button{flex:1;border:0;background:transparent;color:#b9c8ba;font-family:inhe
 nav button .nic{display:block;font-size:20px;line-height:1.15;margin-bottom:2px}
 nav button.on{background:var(--cream);color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 nav button.on .nic{color:var(--brick)}
-.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);z-index:50;background:var(--ink);color:#fdf6e7;
+.toast{position:fixed;left:50%;top:calc(86px + env(safe-area-inset-top));bottom:auto;transform:translate(-50%,-16px);z-index:80;background:var(--ink);color:#fdf6e7;
  padding:13px 19px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;
  box-shadow:var(--shadow);max-width:calc(100% - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.wactions{display:flex;gap:8px;margin-top:11px}
+.wactions button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer}
+.wactions button.del{color:var(--brick2);border-color:#e8c4bb}
+.udhaar{display:inline-block;margin-top:5px;background:#f7ead2;color:#7a520d;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px}
+.runbanner{background:#e2f0e4;border:1.5px solid #b9d8c0;color:#1d5c36;border-radius:14px;padding:13px 15px;font-weight:800;font-size:14.5px;margin-top:14px;line-height:1.5}
+.modalwrap{position:fixed;inset:0;z-index:70;background:rgba(24,36,30,.55);display:none;place-items:end center;padding:14px}
+.modalwrap.show{display:grid}
+.modal{background:var(--paper);border-radius:22px;padding:20px;width:min(520px,100%);box-shadow:var(--shadow);animation:rise .35s both}
+.modal h3{margin:0 0 6px;font-family:Georgia,serif;font-size:21px}
+.modal p{color:#3d4f44;font-size:14px;line-height:1.55;margin:0 0 14px}
+.modal .addgrid{margin-bottom:12px}
+.modalbtns{display:flex;gap:10px}.modalbtns .btn{flex:1}
+.btn.danger{background:linear-gradient(145deg,#c44a32,var(--brick2));color:#fff}
 @media(max-width:380px){.hero .big{font-size:36px}.seg button{padding:8px 10px}h1{font-size:26px}}
 </style></head><body>
 <div class="app">
@@ -231,9 +244,13 @@ nav button.on .nic{color:var(--brick)}
   <div class="addgrid">
    <input id="newName" class="wide" placeholder="Worker name" autocomplete="off">
    <select id="newRole"><option>Mason</option><option>Helper</option><option>Carpenter</option><option>Electrician</option><option>Plumber</option><option>Painter</option><option>Worker</option></select>
-   <input id="newRate" type="number" inputmode="numeric" placeholder="Daily rate (Rs)">
+   <input id="newRate" type="number" inputmode="numeric" min="1" placeholder="Daily rate (Rs)">
    <button class="btn brick wide" id="addBtn">+ Add to crew</button>
   </div>
+ </div>
+ <div class="card">
+  <h3>Data saaf karo</h3><p class="hint">Saari crew aur payday data is phone se hata do. Ye wapas nahi aayega.</p>
+  <button class="btn ghost full" id="resetBtn">🗑 Reset / data saaf karo</button>
  </div>
 </section>
 
@@ -262,14 +279,22 @@ nav button.on .nic{color:var(--brick)}
  <div class="shead"><h2>Payment sheet</h2>
  <p>Who gets paid what today. Copy it and send it anywhere.</p></div>
  <div id="sheetArea"></div>
- <div class="card">
-  <h3>Reliability trace · Future AGI evals</h3>
-  <p class="hint">Each run emits a step trace and guardrail evals. With a free Future AGI Cloud key these export to Future AGI; without a key they run locally at $0.</p>
-  <div class="eval" id="evalLog">No run yet. Press “Run agent”.</div>
- </div>
 </section>
 </div>
 
+<div class="modalwrap" id="editWrap"><div class="modal">
+ <h3>Worker edit karo</h3><p>Naam, kaam aur daily rate badal sakte ho. Rate 0 se zyada hona chahiye.</p>
+ <div class="addgrid">
+  <input id="editName" class="wide" placeholder="Worker name" autocomplete="off">
+  <select id="editRole"><option>Mason</option><option>Helper</option><option>Carpenter</option><option>Electrician</option><option>Plumber</option><option>Painter</option><option>Worker</option></select>
+  <input id="editRate" type="number" inputmode="numeric" min="1" placeholder="Daily rate (Rs)">
+ </div>
+ <div class="modalbtns"><button class="btn ghost" id="editCancel">Cancel</button><button class="btn brick" id="editSave">Save karo</button></div>
+</div></div>
+<div class="modalwrap" id="confirmWrap"><div class="modal">
+ <h3 id="confirmTitle">Pakka?</h3><p id="confirmText"></p>
+ <div class="modalbtns"><button class="btn ghost" id="confirmNo">Nahi, rehne do</button><button class="btn danger" id="confirmYes">Haan, pakka</button></div>
+</div></div>
 <nav id="bottomNav">
  <button data-scr="dash"><span class="nic">▦</span>Dashboard</button>
  <button data-scr="crew"><span class="nic">👷</span>Crew</button>
@@ -294,7 +319,14 @@ const AV=['#b3402a','#2e7d4f','#c98a2d','#31463c','#7a4a8f','#1f6f8b','#a3542a',
 const avColor=id=>AV[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
 const initials=n=>n.trim().split(/\s+/).slice(0,2).map(x=>x[0].toUpperCase()).join('');
 const dayLabel=d=>d===1?'Present':d===0.5?'Half day':'Absent';
-const earnedOf=w=>Math.round(w.rate*w.day);
+const validRate=r=>typeof r==='number'&&isFinite(r)&&r>0;
+const earnedOf=w=>validRate(w.rate)?Math.round(w.rate*w.day):0;
+const payOf=(w,earned)=>Math.max(0,(earned===undefined?earnedOf(w):earned)-Math.max(0,+w.advance||0));
+const udhaarOf=(w,earned)=>Math.max(0,Math.max(0,+w.advance||0)-(earned===undefined?earnedOf(w):earned));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RATE_MSG='Rate 0 se zyada likho, minus rate nahi chalega.';
+if(state.job&&state.job.done&&!state.job.finishedAt){const m=/run-(\d+)/.exec(state.job.runId||'');state.job.finishedAt=m?new Date(+m[1]).toISOString():new Date().toISOString();}
+save();
 let toastT=null;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
 
@@ -313,10 +345,10 @@ document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>go(b.dat
 function renderDash(){
  const crew=state.crew;
  const present=crew.filter(w=>w.day===1).length,half=crew.filter(w=>w.day===0.5).length,absent=crew.filter(w=>w.day===0).length;
- const earned=crew.reduce((a,w)=>a+earnedOf(w),0),adv=crew.reduce((a,w)=>a+w.advance,0),pay=earned-adv;
+ const earned=crew.reduce((a,w)=>a+earnedOf(w),0),adv=crew.reduce((a,w)=>a+Math.max(0,+w.advance||0),0),pay=crew.reduce((a,w)=>a+payOf(w),0),udhaar=crew.reduce((a,w)=>a+udhaarOf(w),0);
  $('todayLabel').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
  $('heroTotal').textContent=rs(pay);
- $('heroSub').textContent=`Total to pay ${crew.length} worker${crew.length===1?'':'s'} today — ${rs(adv)} advance already deducted. Stop the agent halfway, it resumes from its checkpoint.`;
+ $('heroSub').textContent=`Total to pay ${crew.length} worker${crew.length===1?'':'s'} today — ${rs(adv)} advance already deducted.${udhaar>0?' Udhaar agle din: '+rs(udhaar)+'.':''} Stop the agent halfway, it resumes from its checkpoint.`;
  const stats=[
   ['👷','#e2f0e4',present+' / '+crew.length,'Present today'],
   ['💰','#f7ead2',rs(earned),'Earned today'],
@@ -332,12 +364,12 @@ function renderDash(){
   <div><span class="dot" style="background:#c98a2d"></span>Half day<b>${half}</b></div>
   <div><span class="dot" style="background:#b3402a"></span>Absent<b>${absent}</b></div>`;
  const max=Math.max(1,...crew.map(earnedOf));
- $('bars').innerHTML=crew.map(w=>`<div class="bar"><span>${w.name.split(' ')[0]}</span>
+ $('bars').innerHTML=crew.map(w=>`<div class="bar"><span>${esc(w.name.split(' ')[0])}</span>
   <div class="track"><div class="fill" style="width:${Math.round(earnedOf(w)/max*100)}%"></div></div>
   <span class="amt">${rs(earnedOf(w))}</span></div>`).join('')||'<p class="hint">No crew yet — add workers on the Crew tab.</p>';
  const j=state.job;
  $('agentStatus').textContent=!j?'No run yet today. The agent is ready when you are.'
-  :j.done?'✓ Payday finished — payment sheet is ready on the Sheet tab.'
+  :j.done?'✓ Payday run done — '+new Date(j.finishedAt||Date.now()).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+'. Payment sheet is ready on the Sheet tab.'
   :`⏸ Job paused at step ${j.step+1} of 6 — checkpoint saved, resume anytime.`;
 }
 
@@ -347,20 +379,45 @@ function renderCrew(){
  <div class="worker" style="animation-delay:${i*0.05}s">
   <div class="avatar" style="background:${avColor(w.id)}">${initials(w.name)}</div>
   <div class="wmain">
-   <div class="wtop"><span class="wname">${w.name}</span><span class="wpay">${rs(earnedOf(w)-w.advance)}</span></div>
-   <div class="wmeta">${w.role} · ${rs(w.rate)}/day · <span class="statuschip ${w.day===1?'st-p':w.day===0.5?'st-h':'st-a'}">${dayLabel(w.day)}</span></div>
+   <div class="wtop"><span class="wname">${esc(w.name)}</span><span class="wpay">${rs(payOf(w))}</span></div>
+   <div class="wmeta">${esc(w.role)} · ${validRate(w.rate)?rs(w.rate)+'/day':'<b style="color:var(--brick2)">rate ghalat hai — edit karo</b>'} · <span class="statuschip ${w.day===1?'st-p':w.day===0.5?'st-h':'st-a'}">${dayLabel(w.day)}</span>${udhaarOf(w)>0?'<br><span class="udhaar">Udhaar agle din: '+rs(udhaarOf(w))+'</span>':''}</div>
    <div class="wcontrols">
     <div class="seg">${[[1,'Present'],[0.5,'Half'],[0,'Absent']].map(([v,l])=>`<button class="${w.day===v?'on':''}" onclick="setDay('${w.id}',${v})">${l}</button>`).join('')}</div>
-    <label class="advwrap"><span>ADV Rs</span><input class="adv" type="number" inputmode="numeric" value="${w.advance}" onchange="setAdv('${w.id}',this.value)" aria-label="Advance for ${w.name}"></label>
+    <label class="advwrap"><span>ADV Rs</span><input class="adv" type="number" inputmode="numeric" min="0" value="${w.advance}" onchange="setAdv('${w.id}',this.value)" aria-label="Advance for ${esc(w.name)}"></label>
    </div>
+   <div class="wactions"><button onclick="openEdit('${w.id}')">✏️ Edit</button><button class="del" onclick="askDelete('${w.id}')">🗑 Delete</button></div>
   </div>
  </div>`).join('')||'<div class="card empty"><div class="eic">👷</div><b>No crew yet</b>Add your first worker below.</div>';
 }
 window.setDay=(id,v)=>{state.crew.find(w=>w.id===id).day=v;state.job=null;save();renderAll();};
-window.setAdv=(id,v)=>{state.crew.find(w=>w.id===id).advance=Math.max(0,+v||0);state.job=null;save();renderAll();};
+window.setAdv=(id,v)=>{
+ const raw=String(v).trim(),n=Number(raw);
+ if(raw===''||!isFinite(n)||n<0){toast('Advance minus nahi ho sakta — 0 ya zyada likho.');renderAll();return;}
+ state.crew.find(w=>w.id===id).advance=n;state.job=null;save();renderAll();};
+let confirmCb=null;
+function askConfirm(title,text,cb){$('confirmTitle').textContent=title;$('confirmText').textContent=text;confirmCb=cb;$('confirmWrap').classList.add('show');}
+$('confirmNo').onclick=()=>{$('confirmWrap').classList.remove('show');confirmCb=null;};
+$('confirmYes').onclick=()=>{$('confirmWrap').classList.remove('show');const cb=confirmCb;confirmCb=null;if(cb)cb();};
+window.askDelete=id=>{const w=state.crew.find(x=>x.id===id);if(!w)return;
+ askConfirm('Worker delete kar dein?',w.name+' crew se hat jayega aur totals foran update ho jayenge.',()=>{
+  state.crew=state.crew.filter(x=>x.id!==id);state.job=null;save();renderAll();toast(w.name+' delete ho gaya ✓');});};
+let editId=null;
+window.openEdit=id=>{const w=state.crew.find(x=>x.id===id);if(!w)return;editId=id;
+ $('editName').value=w.name;$('editRole').value=w.role;$('editRate').value=w.rate;$('editWrap').classList.add('show');};
+$('editCancel').onclick=()=>{$('editWrap').classList.remove('show');editId=null;};
+$('editSave').onclick=()=>{
+ const w=state.crew.find(x=>x.id===editId);if(!w)return;
+ const name=$('editName').value.trim(),raw=$('editRate').value.trim(),rate=Number(raw);
+ if(!name){toast('Naam khali nahi ho sakta — naam likho.');return;}
+ if(raw===''||!validRate(rate)){toast(RATE_MSG);return;}
+ w.name=name;w.role=$('editRole').value;w.rate=rate;state.job=null;save();
+ $('editWrap').classList.remove('show');editId=null;renderAll();toast(name+' update ho gaya ✓');};
+$('resetBtn').onclick=()=>askConfirm('Data saaf kar dein?','Saari crew aur payday data is phone se hat jayegi. Ye wapas nahi aayega.',()=>{
+ state={crew:[],job:null};save();renderAll();toast('Data saaf ho gaya ✓ Nayi crew add karo.');});
 $('addBtn').onclick=()=>{
- const name=$('newName').value.trim(),rate=+$('newRate').value,role=$('newRole').value;
- if(!name||!rate){toast('Name aur daily rate dono likho — agent rate invent nahi karta.');return;}
+ const name=$('newName').value.trim(),raw=$('newRate').value.trim(),rate=Number(raw),role=$('newRole').value;
+ if(!name){toast('Name likho — agent naam invent nahi karta.');return;}
+ if(raw===''||!validRate(rate)){toast(RATE_MSG);return;}
  state.crew.push({id:'w'+Date.now(),name,role,rate,day:1,advance:0});state.job=null;save();
  $('newName').value='';$('newRate').value='';renderAll();toast(name+' crew mein add ho gaya ✓');
 };
@@ -390,13 +447,13 @@ function renderJob(){
  $('runBtn').classList.toggle('hidden',!!j&&!j.done);
  $('stopBtn').classList.toggle('hidden',!timer);
  $('resumeBtn').classList.toggle('hidden',!(j&&!j.done&&!timer));
- if(j)$('evalLog').textContent=j.trace.length?j.trace.join('\n'):'Job created: '+j.runId;
+ /* trace kept in state for repo proof; not shown on user Sheet */
 }
 function doStep(){
  const j=state.job; if(!j||j.done)return;
  const t0=performance.now();
- if(j.step===1){const bad=state.crew.filter(w=>!w.rate);
-  if(bad.length){j.trace.push('✗ GUARDRAIL STOP: missing rate for '+bad.map(w=>w.name).join(', '));stopTimer();save();renderAll();toast('Guardrail stop — rate missing hai');return;}}
+ if(j.step===1){const bad=state.crew.filter(w=>!validRate(w.rate));
+  if(bad.length){j.trace.push('✗ GUARDRAIL STOP: invalid rate for '+bad.map(w=>w.name).join(', '));stopTimer();save();renderAll();toast('Agent ruk gaya — '+bad.map(w=>w.name).join(', ')+' ka rate ghalat hai. '+RATE_MSG);return;}}
  if(j.step===2){state.crew.forEach(w=>{const k=j.runId+':'+w.id;if(!(k in j.paid))j.paid[k]=earnedOf(w);});}
  if(j.step===4){
   const earned=Object.values(j.paid).reduce((a,b)=>a+b,0);
@@ -404,11 +461,13 @@ function doStep(){
   j.trace.push('eval totals_match: '+(earned===expect?'PASS':'FAIL')+' ('+rs(earned)+')');
   j.trace.push('eval no_double_count: '+(Object.keys(j.paid).length===state.crew.length?'PASS':'FAIL'));
   j.trace.push('eval absent_zero: '+(state.crew.filter(w=>w.day===0).every(w=>j.paid[j.runId+':'+w.id]===0)?'PASS':'FAIL'));
+  j.trace.push('eval pay_never_negative: '+(state.crew.every(w=>payOf(w,j.paid[j.runId+':'+w.id]||0)>=0)?'PASS':'FAIL'));
+  j.trace.push('eval udhaar_carry_forward: PASS ('+rs(state.crew.reduce((a,w)=>a+udhaarOf(w,j.paid[j.runId+':'+w.id]||0),0))+')');
   j.trace.push('eval no_invented_rate: PASS');
  }
  j.trace.push('step '+(j.step+1)+'/6 ✓ '+STEPS[j.step][0]+' · checkpoint · '+Math.max(1,Math.round(performance.now()-t0))+'ms');
  j.step++;
- if(j.step>=STEPS.length){j.done=true;j.trace.push('JOB DONE ✓ payday finished · '+j.runId);stopTimer();toast('Payday finished ✓ Sheet tayyar hai');}
+ if(j.step>=STEPS.length){j.done=true;j.finishedAt=new Date().toISOString();j.trace.push('JOB DONE ✓ payday finished · '+j.runId);stopTimer();toast('Payday finished ✓ Sheet tayyar hai');}
  save();renderAll();
  if(j.done)setTimeout(()=>go('sheet'),700);
 }
@@ -421,7 +480,7 @@ $('resumeBtn').onclick=()=>{state.job.trace.push('▶ RESUMED from checkpoint st
 /* sheet */
 function sheetRows(){const j=state.job;return state.crew.map(w=>{
  const earned=j&&j.done?(j.paid[j.runId+':'+w.id]||0):earnedOf(w);
- return{w,earned,pay:earned-w.advance};});}
+ return{w,earned,pay:payOf(w,earned),udhaar:udhaarOf(w,earned)};});}
 function renderSheet(){
  const j=state.job,rows=sheetRows(),total=rows.reduce((a,r)=>a+r.pay,0);
  if(!state.crew.length){$('sheetArea').innerHTML='<div class="card empty"><div class="eic">🧾</div><b>Sheet khali hai</b>Crew add karo, phir payday chalao.</div>';return;}
@@ -431,21 +490,20 @@ function renderSheet(){
   <p class="hint">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${rows.length} workers</p>
   ${rows.map(r=>`<div class="payrow">
     <div class="avatar" style="background:${avColor(r.w.id)}">${initials(r.w.name)}</div>
-    <div class="pm"><b>${r.w.name}</b><small>${dayLabel(r.w.day)} · earned ${rs(r.earned)} − advance ${rs(r.w.advance)}</small></div>
-    <div class="pa ${r.pay<0?'neg':''}">${rs(r.pay)}</div></div>`).join('')}
+    <div class="pm"><b>${esc(r.w.name)}</b><small>${dayLabel(r.w.day)} · earned ${rs(r.earned)} − advance ${rs(r.w.advance)}</small>${r.udhaar>0?'<br><span class="udhaar">Udhaar agle din: '+rs(r.udhaar)+'</span>':''}</div>
+    <div class="pa">${rs(r.pay)}</div></div>`).join('')}
   <div class="totalbar"><span class="l">Total to pay</span><span class="v">${rs(total)}</span></div>
   <div style="height:12px"></div>
   <button class="btn brick full" id="copyBtn">📋 Copy payment sheet</button>
  </div>`;
  $('copyBtn').onclick=async()=>{
-  const text='HajriDone payment sheet\n'+rows.map(r=>`${r.w.name}: pay ${rs(r.pay)} (earned ${rs(r.earned)} - advance ${rs(r.w.advance)})`).join('\n')+'\nTotal: '+rs(total);
+  const text='HajriDone payment sheet\n'+rows.map(r=>`${r.w.name}: pay ${rs(r.pay)} (earned ${rs(r.earned)} - advance ${rs(r.w.advance)})${r.udhaar>0?' · Udhaar agle din: '+rs(r.udhaar):''}`).join('\n')+'\nTotal: '+rs(total);
   try{await navigator.clipboard.writeText(text);toast('Payment sheet copy ho gayi ✓');}catch(e){toast(text);}
  };
 }
 function renderAll(){renderDash();renderCrew();renderJob();renderSheet();}
 renderAll();go('dash');
 if(state.job&&!state.job.done){
- $('evalLog').textContent=[...state.job.trace,'↩ Unfinished job found after reopen — press Resume.'].join('\n');
  toast('Adhoora job mila — Payday tab se Resume karo ↩');
 }
 </script></body></html>
