@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#21312a">
-<title>HajriDone v8 — the agent that finishes payday</title>
+<title>HajriDone v9 — the agent that finishes payday</title>
 <style>
 :root{
  --ink:#21312a;--ink2:#31463c;--cream:#f6efe3;--paper:#fffdf6;--brick:#b3402a;--brick2:#8f2f1e;
@@ -74,6 +74,7 @@ h1 span{color:var(--brick)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .btn.green{background:linear-gradient(145deg,#35935e,#1d5c36);color:#fff;box-shadow:0 8px 20px rgba(46,125,79,.35)}
 .btn.full{width:100%}
+.btn:disabled{opacity:.65;cursor:default;box-shadow:none}
 .btn:disabled{opacity:.45;cursor:default}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 4px 16px rgba(33,49,42,.07);
@@ -228,7 +229,7 @@ nav button.on .nic{color:var(--brick)}
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v8</span></h1><div class="tag" id="tagline"></div></div>
+ <div><h1>Hajri<span>Done</span><span class="verbadge" id="verBadge">v9</span></h1><div class="tag" id="tagline"></div></div>
 </div>
 <div class="langswitch" role="group" aria-label="Language">
  <button id="langEn" onclick="setLang('en')"></button>
@@ -343,7 +344,7 @@ nav button.on .nic{color:var(--brick)}
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="printhead">HajriDone v8</div>
+ <div class="printhead">HajriDone v9</div>
  <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
@@ -423,7 +424,7 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — run the agent to 
 workersWord:n=>n+' worker'+(n===1?'':'s'),
 earnedWord:'earned',advanceWord:'advance',totalLabel:'Total to pay',
 copyBtn:'📋 Copy payment sheet',waBtn:'💬 Send on WhatsApp',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Mark paid',paidAgainBtn:'Mark paid again',unpaidBtn:'Remove paid (unlock)',unlockPaidBtn:'🔓 Unlock paid day',
+paidBtn:'✅ Mark paid',paidDoneBtn:'✓ Already paid',paidHint:'Made a mistake? Unlock it from the Crew tab',unpaidBtn:'Remove paid (unlock)',unlockPaidBtn:'🔓 Unlock paid day',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet is empty',sheetEmptySub:'Add crew, then run payday.',
 editTitle:'Edit worker',editSub:'Change name, role, daily rate, phone and overtime rate. Rate must be more than 0.',
 cancel:'Cancel',saveBtn:'Save',
@@ -466,7 +467,6 @@ dupTitle:'Same name already exists',dupText:n=>'A worker named "'+n+'" is alread
 deleteTitle:'Delete this worker?',deleteText:n=>n+' will be removed from the crew and totals will update instantly.',
 resetTitle:'Clear all data?',resetText:'All crew, history and payday data on this phone will be removed. This cannot come back.',
 importTitle:'Import this backup?',importText:'Importing will replace the data on this phone with the data in the backup file. Are you sure?',
-paidAgainTitle:'Mark paid again?',paidAgainText:d=>'This day is already PAID ('+d+'). Marking again updates the paid time; money is never cut twice. Are you sure?',
 unpaidTitle:'Remove paid?',unpaidText:'The PAID badge will be removed, the day will unlock, and the cut advance will return to the ledger. Are you sure?',
 sheetHead:'HajriDone payment sheet',sheetPay:'pay',sheetTotal:'Total',
 },
@@ -518,7 +518,7 @@ sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — final karne ke li
 workersWord:n=>n+' mazdoor',
 earnedWord:'kamai',advanceWord:'advance',totalLabel:'Kul dena hai',
 copyBtn:'📋 Payment sheet copy karo',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
-paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',unlockPaidBtn:'🔓 Paid unlock karo',
+paidBtn:'✅ Paid kar diya',paidDoneBtn:'✓ Paid ho gaya',paidHint:'Galti ho gayi? Crew mein ja kar Paid unlock karo',unpaidBtn:'Paid hatayo (unlock)',unlockPaidBtn:'🔓 Paid unlock karo',
 paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet khali hai',sheetEmptySub:'Crew add karo, phir payday chalao.',
 editTitle:'Mazdoor badlo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
 cancel:'Rehne do',saveBtn:'Save karo',
@@ -560,7 +560,6 @@ dupTitle:'Same naam pehle se hai',dupText:n=>'Crew mein "'+n+'" naam ka mazdoor 
 deleteTitle:'Mazdoor delete kar dein?',deleteText:n=>n+' crew se hat jayega aur totals foran update ho jayenge.',
 resetTitle:'Data saaf kar dein?',resetText:'Saari crew, history aur payday data is phone se hat jayegi. Ye wapas nahi aayega.',
 importTitle:'Backup import kar dein?',importText:'Import karne se is phone ka mojooda data backup file walay data se badal jayega. Pakka?',
-paidAgainTitle:'Dobara paid mark karein?',paidAgainText:d=>'Ye din pehle hi PAID hai ('+d+'). Dobara mark karne se paid time update hoga, paisa do dafa nahi katega. Pakka?',
 unpaidTitle:'Paid hatayein?',unpaidText:'Paid badge hat jayega, din unlock ho jayega aur kata hua advance khata mein wapas aa jayega. Pakka?',
 sheetHead:'HajriDone ki payment sheet',sheetPay:'dena hai',sheetTotal:'Kul',
 }};
@@ -1116,8 +1115,7 @@ function markPaid(){
 }
 window.paidClicked=()=>{
  const day=curDay();
- if(day.paidAt){
-  askConfirm('paidAgainTitle','paidAgainText',[fmtDateTimeBoth(day.paidAt)],markPaid);return;}
+ if(day.paidAt){toast('paidLockMsg');return;}
  if(!day.job||!day.job.done){toast('runFirstMsg');go('payday');return;}
  markPaid();
 };
@@ -1151,9 +1149,10 @@ function renderSheet(){
   <div class="btnrow no-print">
    <button class="btn ghost" id="printBtn">${esc(t('printBtn'))}</button>
    ${day.paidAt
-     ?`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidAgainBtn'))}</button>`
+     ?`<button class="btn green" id="paidDoneBtn" disabled aria-disabled="true">${esc(t('paidDoneBtn'))}</button>`
      :`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidBtn'))}</button>`}
   </div>
+  ${day.paidAt?`<p class="hint no-print" id="paidHint" style="margin:10px 0 0">${esc(t('paidHint'))}</p>`:''}
  </div>`;
  $('copyBtn').onclick=async()=>{
   try{await navigator.clipboard.writeText(sheetText());toast('copyMsg');}
@@ -1165,5 +1164,5 @@ function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderS
 renderAll();go('dash');
 const _d=curDay();
 if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
-window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v8'};
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal,dayMarked,version:'v9'};
 </script></body></html>
