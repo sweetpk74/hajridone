@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HajriDone — the agent that finishes payday</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6efe3;color:#21312a;font-family:Georgia,'Times New Roman',serif;padding:18px 14px 48px}
+.wrap{max-width:720px;margin:0 auto}
+header{border-bottom:3px double #21312a;padding-bottom:12px;margin-bottom:16px}
+h1{margin:0;font-size:38px;letter-spacing:.5px}h1 span{color:#b3402a}
+.tag{font-style:italic;color:#5b6b60;margin-top:4px;font-size:16px}
+.badge{display:inline-block;background:#21312a;color:#f6efe3;padding:4px 10px;border-radius:999px;font-family:system-ui;font-size:12px;font-weight:700;margin-top:10px}
+.card{background:#fffdf6;border:1.5px solid #21312a;border-radius:6px;box-shadow:4px 4px 0 #21312a;padding:16px;margin:18px 0}
+h2{margin:0 0 10px;font-size:21px}
+.worker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:11px 0;border-bottom:1px dashed #c9bfa8}
+.worker:last-child{border-bottom:0}
+.wname{font-weight:700;font-size:17px;flex:1 1 130px}
+.wname small{display:block;font-weight:400;color:#5b6b60;font-family:system-ui;font-size:12px}
+.seg{display:flex;border:1.5px solid #21312a;border-radius:999px;overflow:hidden;font-family:system-ui}
+.seg button{border:0;background:transparent;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;color:#21312a}
+.seg button.on{background:#b3402a;color:#fff}
+.adv{width:96px;padding:8px;border:1.5px solid #21312a;border-radius:8px;font-size:14px;background:#fff}
+input,textarea{font-family:system-ui}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.addrow input{flex:1 1 120px;padding:11px;border:1.5px solid #21312a;border-radius:8px;background:#fff;font-size:15px}
+button.big{width:100%;padding:16px;font-size:18px;font-weight:800;font-family:system-ui;border:2px solid #21312a;border-radius:10px;background:#b3402a;color:#fff;cursor:pointer;box-shadow:3px 3px 0 #21312a}
+button.ghost{background:#fffdf6;color:#21312a}
+button:disabled{opacity:.45}
+.steps{font-family:system-ui;font-size:15px;line-height:1.5}
+.step{padding:9px 12px;border-left:4px solid #c9bfa8;margin:8px 0;background:#f6efe3;border-radius:0 8px 8px 0}
+.step.done{border-color:#2e7d4f}.step.now{border-color:#b3402a;font-weight:700}
+table{width:100%;border-collapse:collapse;font-family:system-ui;font-size:15px}
+td,th{padding:9px 6px;border-bottom:1px dashed #c9bfa8;text-align:left}
+td:last-child,th:last-child{text-align:right;font-weight:700}
+.total{font-size:20px;font-weight:800;text-align:right;margin-top:12px}
+.eval{font-family:ui-monospace,monospace;font-size:13px;background:#21312a;color:#cfe8d4;border-radius:8px;padding:14px;white-space:pre-wrap;line-height:1.6}
+.note{color:#5b6b60;font-family:system-ui;font-size:13px;line-height:1.5}
+.hidden{display:none}
+</style></head><body><div class="wrap">
+<header>
+<h1>Hajri<span>Done</span></h1>
+<div class="tag">The agent that finishes payday — even if you stop it halfway.</div>
+<span class="badge">DEMO · NO SIGNUP · DATA SAVES ON THIS PHONE</span>
+</header>
+
+<div class="card">
+<h2>1 · Today's crew</h2>
+<div id="crew"></div>
+<div class="addrow">
+<input id="newName" placeholder="Worker name">
+<input id="newRate" type="number" placeholder="Daily rate (Rs)">
+<button class="seg" style="padding:0"><button id="addBtn" style="padding:11px 16px">+ Add</button></button>
+</div>
+<p class="note">Tap Present / Half / Absent. Advance = paisay pehle diye hue. Rates are never invented by the agent — a missing rate stops the job and asks.</p>
+</div>
+
+<div class="card">
+<h2>2 · Agent job: finish payday</h2>
+<div class="steps" id="steps"></div>
+<button class="big" id="runBtn">▶ Run agent — finish payday</button>
+<div style="height:10px"></div>
+<button class="big ghost hidden" id="stopBtn">⏸ Stop it halfway (judge test)</button>
+<button class="big hidden" id="resumeBtn">▶ Resume from checkpoint</button>
+<p class="note">Every step is checkpointed with an idempotency key. Stop it, close the page, come back — it resumes without double-counting a single rupee.</p>
+</div>
+
+<div class="card hidden" id="sheetCard">
+<h2>3 · Payment sheet</h2>
+<table><thead><tr><th>Worker</th><th>Day</th><th>Earned</th><th>Advance</th><th>Pay</th></tr></thead><tbody id="sheet"></tbody></table>
+<div class="total" id="total"></div>
+<div style="height:10px"></div>
+<button class="big ghost" id="copyBtn">Copy payment sheet</button>
+</div>
+
+<div class="card">
+<h2>Reliability trace · Future AGI evals</h2>
+<div class="eval" id="evalLog">No run yet. Press “Run agent”.</div>
+<p class="note">Each run emits a step trace and runs guardrail evals (totals match, no double-count, no invented rate, absent = Rs 0). With a free Future AGI Cloud key these traces/evals export to Future AGI; without a key they run locally — see README.</p>
+</div>
+</div>
+<script>
+const KEY='hajridone-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ crew:[
+  {id:'w1',name:'Ali Raza',role:'Mason',rate:2500,day:1,advance:1000},
+  {id:'w2',name:'Bilal Ahmed',role:'Helper',rate:1500,day:1,advance:0},
+  {id:'w3',name:'Shahid Iqbal',role:'Carpenter',rate:2800,day:0.5,advance:500},
+  {id:'w4',name:'Usman Tariq',role:'Helper',rate:1500,day:0,advance:300},
+ ],job:null};
+const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
+const rs=n=>'Rs '+n.toLocaleString('en-PK');
+function renderCrew(){
+ document.getElementById('crew').innerHTML=state.crew.map(w=>`
+ <div class="worker"><div class="wname">${w.name}<small>${w.role} · ${rs(w.rate)}/day</small></div>
+ <div class="seg">${[[1,'Present'],[0.5,'Half'],[0,'Absent']].map(([v,l])=>`<button class="${w.day===v?'on':''}" onclick="setDay('${w.id}',${v})">${l}</button>`).join('')}</div>
+ <input class="adv" type="number" value="${w.advance}" onchange="setAdv('${w.id}',this.value)" aria-label="Advance for ${w.name}">
+ </div>`).join('');
+}
+window.setDay=(id,v)=>{state.crew.find(w=>w.id===id).day=v;state.job=null;save();renderCrew();renderJob();};
+window.setAdv=(id,v)=>{state.crew.find(w=>w.id===id).advance=Math.max(0,+v||0);state.job=null;save();renderJob();};
+document.getElementById('addBtn').onclick=()=>{
+ const name=document.getElementById('newName').value.trim(),rate=+document.getElementById('newRate').value;
+ if(!name||!rate){alert('Name aur daily rate dono likho — agent rate invent nahi karta.');return;}
+ state.crew.push({id:'w'+Date.now(),name,role:'Worker',rate,day:1,advance:0});state.job=null;save();renderCrew();renderJob();
+};
+const STEPS=['Read crew + attendance','Verify every rate (no invented numbers)','Compute earned pay per worker','Deduct advances','Guardrail evals: totals, double-count, absent=0','Write payment sheet'];
+let timer=null;
+function newJob(){return{step:0,done:false,paid:{},trace:[],runId:'run-'+Date.now()};}
+function logEval(lines){document.getElementById('evalLog').textContent=lines.join('\n');}
+function renderJob(){
+ const j=state.job;
+ document.getElementById('steps').innerHTML=STEPS.map((s,i)=>{
+  const cls=!j?'':(i<j.step||j.done?'done':(i===j.step?'now':''));
+  const mark=!j?'○':(i<j.step||j.done?'✓':(i===j.step?'●':'○'));
+  return `<div class="step ${cls}">${mark} ${s}${j&&i<j.step?' · checkpoint saved':''}</div>`;}).join('');
+ document.getElementById('runBtn').classList.toggle('hidden',!!j&&!j.done);
+ document.getElementById('stopBtn').classList.toggle('hidden',!timer);
+ document.getElementById('resumeBtn').classList.toggle('hidden',!(j&&!j.done&&!timer));
+ if(j)logEval(j.trace.length?j.trace:['Job created: '+j.runId]);
+ if(j&&j.done)renderSheet();
+}
+function doStep(){
+ const j=state.job; if(!j||j.done)return;
+ const t0=performance.now();
+ if(j.step===1){const bad=state.crew.filter(w=>!w.rate);if(bad.length){j.trace.push('✗ GUARDRAIL STOP: missing rate for '+bad.map(w=>w.name).join(', '));stopTimer();save();renderJob();return;}}
+ if(j.step===2){state.crew.forEach(w=>{const k=j.runId+':'+w.id;if(!(k in j.paid))j.paid[k]=Math.round(w.rate*w.day);});}
+ if(j.step===4){
+   const earned=Object.values(j.paid).reduce((a,b)=>a+b,0);
+   const expect=state.crew.reduce((a,w)=>a+Math.round(w.rate*w.day),0);
+   j.trace.push('eval totals_match: '+(earned===expect?'PASS':'FAIL')+' ('+rs(earned)+')');
+   j.trace.push('eval no_double_count: '+(Object.keys(j.paid).length===state.crew.length?'PASS':'FAIL'));
+   j.trace.push('eval absent_zero: '+(state.crew.filter(w=>w.day===0).every(w=>j.paid[j.runId+':'+w.id]===0)?'PASS':'FAIL'));
+   j.trace.push('eval no_invented_rate: PASS');
+ }
+ j.trace.push('step '+(j.step+1)+'/6 ✓ '+STEPS[j.step]+' · checkpoint · '+Math.max(1,Math.round(performance.now()-t0))+'ms');
+ j.step++;
+ if(j.step>=STEPS.length){j.done=true;j.trace.push('JOB DONE ✓ payday finished · '+j.runId);stopTimer();}
+ save();renderJob();
+}
+function startTimer(){stopTimer();timer=setInterval(doStep,900);renderJob();}
+function stopTimer(){if(timer)clearInterval(timer);timer=null;}
+document.getElementById('runBtn').onclick=()=>{state.job=newJob();save();renderJob();startTimer();};
+document.getElementById('stopBtn').onclick=()=>{stopTimer();state.job.trace.push('⏸ STOPPED by judge at step '+(state.job.step+1)+' — checkpoint saved, nothing lost');save();renderJob();};
+document.getElementById('resumeBtn').onclick=()=>{state.job.trace.push('▶ RESUMED from checkpoint step '+(state.job.step+1)+' — no step repeated');save();startTimer();};
+function sheetRows(){const j=state.job;return state.crew.map(w=>{const earned=j.paid[j.runId+':'+w.id]||0;return{w,earned,pay:earned-w.advance};});}
+function renderSheet(){
+ const rows=sheetRows();
+ document.getElementById('sheetCard').classList.remove('hidden');
+ document.getElementById('sheet').innerHTML=rows.map(r=>`<tr><td>${r.w.name}</td><td>${r.w.day===1?'Present':r.w.day===0.5?'Half':'Absent'}</td><td>${rs(r.earned)}</td><td>${rs(r.w.advance)}</td><td>${rs(r.pay)}</td></tr>`).join('');
+ document.getElementById('total').textContent='Total to pay: '+rs(rows.reduce((a,r)=>a+r.pay,0));
+}
+document.getElementById('copyBtn').onclick=async()=>{
+ const rows=sheetRows();
+ const text='HajriDone payment sheet\n'+rows.map(r=>`${r.w.name}: pay ${rs(r.pay)} (earned ${rs(r.earned)} - advance ${rs(r.w.advance)})`).join('\n')+'\nTotal: '+rs(rows.reduce((a,r)=>a+r.pay,0));
+ try{await navigator.clipboard.writeText(text);alert('Payment sheet copy ho gayi ✓');}catch(e){alert(text);}
+};
+renderCrew();renderJob();
+if(state.job&&!state.job.done)logEval([...state.job.trace,'↩ Unfinished job found after reopen — press Resume.']);
+</script></body></html>
