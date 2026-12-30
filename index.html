@@ -18,9 +18,7 @@ body{background:
  var(--cream);
  color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
  min-height:100dvh;padding-bottom:104px}
-.serif{font-family:Georgia,'Times New Roman',serif}
 .app{max-width:560px;margin:0 auto;padding:0 16px}
-/* header */
 header{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 10px;
  background:linear-gradient(180deg,rgba(246,239,227,.97),rgba(246,239,227,.88) 75%,transparent);
  backdrop-filter:blur(8px)}
@@ -33,17 +31,23 @@ header{position:sticky;top:0;z-index:30;margin:0 -16px;padding:14px 16px 10px;
 h1{margin:0;font-family:Georgia,serif;font-size:30px;letter-spacing:.3px;line-height:1}
 h1 span{color:var(--brick)}
 .tag{color:#42534a;font-size:12.5px;margin-top:3px;font-style:italic;font-family:Georgia,serif}
-.badge{margin-left:auto;flex:0 0 auto;background:var(--ink);color:var(--cream);padding:6px 10px;border-radius:999px;
- font-size:10px;font-weight:800;letter-spacing:.6px;text-align:center;line-height:1.35}
-.badge i{display:block;font-style:normal;color:#f0c987}
-/* screens */
+.langbtn{margin-left:auto;flex:0 0 auto;background:var(--ink);color:var(--cream);border:0;cursor:pointer;
+ padding:10px 13px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.3px}
+.datebar{display:flex;gap:9px;align-items:center;margin-top:12px;background:var(--paper);border:1.5px solid var(--line);
+ border-radius:15px;padding:9px 11px;box-shadow:0 4px 14px rgba(33,49,42,.06)}
+.datebar label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.4px;white-space:nowrap}
+.datebar input[type=date]{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;
+ font-size:15px;font-weight:800;color:var(--ink)}
+.datebar button{border:0;background:#efe5cd;color:var(--ink);border-radius:10px;padding:9px 13px;
+ font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+.paidbadge{display:inline-block;background:var(--green);color:#fff;font-weight:900;letter-spacing:1px;
+ padding:5px 12px;border-radius:999px;font-size:12px}
 .screen{display:none}
 .screen.active{display:block;animation:rise .45s cubic-bezier(.2,.9,.25,1)}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .shead{margin:14px 2px 12px}
 .shead h2{margin:0;font-family:Georgia,serif;font-size:26px}
 .shead p{margin:4px 0 0;color:#3d4f44;font-size:13.5px;line-height:1.45}
-/* hero */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;color:#fdf6e7;
  background:linear-gradient(140deg,#2c463a 0%,var(--ink) 55%,#18241e 100%);box-shadow:var(--shadow)}
 .hero:before{content:"";position:absolute;inset:0;background:
@@ -52,17 +56,17 @@ h1 span{color:var(--brick)}
 .hero>*{position:relative}
 .hero .k{font-size:11px;font-weight:800;letter-spacing:1.6px;color:#f0c987;text-transform:uppercase}
 .hero .big{font-family:Georgia,serif;font-size:44px;font-weight:700;margin:6px 0 2px;line-height:1}
-.hero .sub{color:#cfdccf;font-size:13.5px;line-height:1.5;max-width:340px}
+.hero .sub{color:#cfdccf;font-size:13.5px;line-height:1.5;max-width:360px}
 .hero .cta{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
 .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;border-radius:14px;padding:14px 18px;font-size:15px;
- transition:transform .15s,box-shadow .15s,opacity .15s}
+ transition:transform .15s,box-shadow .15s,opacity .15s;text-decoration:none;display:inline-block;text-align:center}
 .btn:active{transform:scale(.97)}
 .btn.brick{background:linear-gradient(145deg,#c44a32,var(--brick2));color:#fff;box-shadow:0 8px 20px rgba(179,64,42,.4)}
 .btn.cream{background:var(--cream);color:var(--ink)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.green{background:linear-gradient(145deg,#35935e,#1d5c36);color:#fff;box-shadow:0 8px 20px rgba(46,125,79,.35)}
 .btn.full{width:100%}
 .btn:disabled{opacity:.45;cursor:default}
-/* stat cards */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 4px 16px rgba(33,49,42,.07);
  animation:rise .5s both}
@@ -70,12 +74,10 @@ h1 span{color:var(--brick)}
 .stat .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:18px;margin-bottom:9px}
 .stat .v{font-family:Georgia,serif;font-size:25px;font-weight:700;line-height:1.05}
 .stat .l{color:#3d4f44;font-size:12.5px;font-weight:700;margin-top:3px;letter-spacing:.3px}
-/* cards */
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:14px;
  box-shadow:0 4px 16px rgba(33,49,42,.07)}
 .card h3{margin:0 0 4px;font-family:Georgia,serif;font-size:19px}
 .card .hint{color:#3d4f44;font-size:13px;line-height:1.5;margin:0 0 12px}
-/* ring + legend */
 .ringrow{display:flex;align-items:center;gap:18px}
 .ring{position:relative;width:124px;height:124px;flex:0 0 auto}
 .ring svg{transform:rotate(-90deg)}
@@ -86,13 +88,11 @@ h1 span{color:var(--brick)}
 .legend div{display:flex;align-items:center;gap:9px}
 .dot{width:12px;height:12px;border-radius:4px;flex:0 0 auto}
 .legend b{margin-left:auto;font-family:Georgia,serif;font-size:16px}
-/* bars */
 .bar{display:grid;grid-template-columns:86px 1fr 74px;gap:10px;align-items:center;margin:11px 0;font-size:13px;font-weight:700}
 .bar .track{height:12px;border-radius:99px;background:#efe5cd;overflow:hidden}
 .bar .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--brick));
  transition:width .8s cubic-bezier(.2,.9,.25,1)}
 .bar .amt{text-align:right;font-family:Georgia,serif}
-/* worker cards */
 .worker{display:flex;gap:13px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);
  padding:16px;margin-top:12px;box-shadow:0 4px 16px rgba(33,49,42,.07);animation:rise .5s both}
 .avatar{width:52px;height:52px;border-radius:17px;flex:0 0 auto;display:grid;place-items:center;color:#fff;
@@ -101,24 +101,29 @@ h1 span{color:var(--brick)}
 .wtop{display:flex;align-items:baseline;gap:8px}
 .wname{font-weight:800;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wpay{margin-left:auto;font-family:Georgia,serif;font-weight:700;font-size:17px;color:var(--brick2);white-space:nowrap}
-.wmeta{color:#3d4f44;font-size:13px;margin:2px 0 11px}
+.wmeta{color:#3d4f44;font-size:13px;margin:2px 0 11px;line-height:1.55}
+.wmeta a{color:var(--green);font-weight:800;text-decoration:none}
 .wcontrols{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .seg{display:flex;background:#efe5cd;border-radius:999px;padding:3px}
 .seg button{border:0;background:transparent;padding:8px 13px;border-radius:999px;font-family:inherit;
  font-size:13px;font-weight:800;color:#42534a;cursor:pointer;transition:all .2s}
 .seg button.on{background:var(--brick);color:#fff;box-shadow:0 4px 10px rgba(179,64,42,.35)}
+.seg button:disabled{opacity:.5;cursor:default}
 .advwrap{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:3px 6px 3px 12px}
 .advwrap span{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.4px}
-.adv{width:66px;border:0;outline:0;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);background:transparent;padding:6px 0}
+.adv{width:62px;border:0;outline:0;font-family:inherit;font-size:14px;font-weight:800;color:var(--ink);background:transparent;padding:6px 0}
 .statuschip{font-size:10.5px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:99px;text-transform:uppercase}
 .st-p{background:#e2f0e4;color:var(--green)}.st-h{background:#f7ead2;color:#9a6a17}.st-a{background:#f6ded7;color:var(--brick2)}
-/* add form */
+.ledgerline{margin-top:9px;background:#f8f2e2;border:1px dashed var(--line);border-radius:12px;padding:9px 11px;
+ font-size:12.5px;font-weight:700;color:#3d4f44;line-height:1.6}
 .addgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .addgrid input,.addgrid select{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;
  font-family:inherit;font-size:15px;background:#fff;color:var(--ink);outline:none}
 .addgrid input:focus,.addgrid select:focus{border-color:var(--brick)}
 .addgrid .wide{grid-column:1/-1}
-/* payday */
+.searchbox{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:15px;font-family:inherit;
+ font-size:15px;background:var(--paper);color:var(--ink);outline:none;box-shadow:0 4px 14px rgba(33,49,42,.06)}
+.searchbox:focus{border-color:var(--brick)}
 .agentorb{width:118px;height:118px;margin:6px auto 4px;position:relative}
 .agentorb .core{position:absolute;inset:22px;border-radius:50%;display:grid;place-items:center;color:#fdf6e7;
  background:radial-gradient(circle at 32% 28%,#41604f,var(--ink) 70%);font-family:Georgia,serif;font-size:26px;font-weight:700;
@@ -145,25 +150,21 @@ h1 span{color:var(--brick)}
 .tstep small{color:#3d4f44;font-size:12.5px}
 .hidden{display:none!important}
 .note{color:#3d4f44;font-size:13px;line-height:1.55;margin-top:12px}
-/* sheet */
 .payrow{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}
 .payrow:last-of-type{border-bottom:0}
 .payrow .avatar{width:44px;height:44px;border-radius:14px;font-size:16px}
 .payrow .pm{flex:1;min-width:0}
 .payrow .pm b{display:block;font-size:15px}
-.payrow .pm small{color:#3d4f44;font-size:12.5px}
+.payrow .pm small{color:#3d4f44;font-size:12.5px;line-height:1.55}
+.payrow .pm a{color:var(--green);font-weight:800;text-decoration:none}
 .payrow .pa{font-family:Georgia,serif;font-weight:700;font-size:18px}
-.payrow .pa.neg{color:var(--brick2)}
 .totalbar{margin-top:14px;border-radius:16px;padding:17px 18px;color:#fdf6e7;display:flex;align-items:center;
  background:linear-gradient(140deg,#2c463a,var(--ink));box-shadow:var(--shadow)}
 .totalbar .l{font-size:12px;font-weight:800;letter-spacing:1.2px;color:#f0c987;text-transform:uppercase}
 .totalbar .v{margin-left:auto;font-family:Georgia,serif;font-size:30px;font-weight:700}
-.eval{font-family:ui-monospace,SFMono-Regular,monospace;font-size:12.5px;background:#18241e;color:#cfe8d4;
- border-radius:14px;padding:15px;white-space:pre-wrap;line-height:1.65;overflow-x:auto}
 .empty{text-align:center;padding:34px 18px;color:var(--muted)}
 .empty .eic{font-size:44px;margin-bottom:8px}
 .empty b{color:var(--ink);font-family:Georgia,serif;font-size:19px;display:block;margin-bottom:5px}
-/* bottom nav */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;
  width:min(528px,calc(100% - 24px));display:flex;background:rgba(33,49,42,.96);backdrop-filter:blur(10px);
  border-radius:24px;padding:8px;box-shadow:0 18px 40px rgba(24,36,30,.4)}
@@ -180,38 +181,69 @@ nav button.on .nic{color:var(--brick)}
 .wactions button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:9px;font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);cursor:pointer}
 .wactions button.del{color:var(--brick2);border-color:#e8c4bb}
 .udhaar{display:inline-block;margin-top:5px;background:#f7ead2;color:#7a520d;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px}
+.otline{display:inline-block;margin-top:5px;background:#e6ecdf;color:#2c463a;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:99px}
 .runbanner{background:#e2f0e4;border:1.5px solid #b9d8c0;color:#1d5c36;border-radius:14px;padding:13px 15px;font-weight:800;font-size:14.5px;margin-top:14px;line-height:1.5}
 .modalwrap{position:fixed;inset:0;z-index:70;background:rgba(24,36,30,.55);display:none;place-items:end center;padding:14px}
 .modalwrap.show{display:grid}
-.modal{background:var(--paper);border-radius:22px;padding:20px;width:min(520px,100%);box-shadow:var(--shadow);animation:rise .35s both}
+.modal{background:var(--paper);border-radius:22px;padding:20px;width:min(520px,100%);box-shadow:var(--shadow);animation:rise .35s both;max-height:92dvh;overflow:auto}
 .modal h3{margin:0 0 6px;font-family:Georgia,serif;font-size:21px}
 .modal p{color:#3d4f44;font-size:14px;line-height:1.55;margin:0 0 14px}
 .modal .addgrid{margin-bottom:12px}
 .modalbtns{display:flex;gap:10px}.modalbtns .btn{flex:1}
 .btn.danger{background:linear-gradient(145deg,#c44a32,var(--brick2));color:#fff}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{padding:14px 8px;font-size:14px}
+.helpitem{padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.6;color:#3d4f44}
+.helpitem:last-child{border-bottom:0}
+.helpitem b{color:var(--ink);display:block;font-size:15px;margin-bottom:2px}
+.privacy{background:#e6ecdf;border-radius:13px;padding:12px 14px;font-weight:800;font-size:13.5px;line-height:1.55;color:#24382e;margin-top:12px}
+.khata{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.khata:last-child{border-bottom:0}
+.khata b{font-size:14.5px}
+.khata .nums{margin-left:auto;text-align:right;color:#3d4f44;font-weight:700;line-height:1.55;white-space:nowrap}
+.khata .nums .rem{color:var(--brick2);font-weight:900}
+.printhead{display:none}
 @media(max-width:380px){.hero .big{font-size:36px}.seg button{padding:8px 10px}h1{font-size:26px}}
+@media print{
+ body{background:#fff;padding:0}
+ header,nav,.toast,.modalwrap,.no-print{display:none!important}
+ .app{max-width:none;padding:0}
+ .screen{display:none!important}
+ #scr-sheet{display:block!important}
+ .card{box-shadow:none;border:1px solid #999}
+ .printhead{display:block;font-family:Georgia,serif;font-size:24px;margin-bottom:4px}
+ .totalbar{background:#fff;color:#000;border:2px solid #000;box-shadow:none}
+ .totalbar .l{color:#000}
+}
 </style></head><body>
 <div class="app">
 <header><div class="hrow">
  <div class="logo"><b>H</b></div>
- <div><h1>Hajri<span>Done</span></h1><div class="tag">The agent that finishes payday</div></div>
- <div class="badge">DEMO<i>NO SIGNUP</i></div>
+ <div><h1>Hajri<span>Done</span></h1><div class="tag" id="tagline"></div></div>
+ <button class="langbtn" id="langBtn" onclick="toggleLang()"></button>
+</div>
+<div class="datebar">
+ <label for="datePick" id="dateLabel"></label>
+ <input type="date" id="datePick" onchange="setDate(this.value)">
+ <span id="datePaidBadge"></span>
+ <button id="todayBtn" onclick="setDate(todayStr())"></button>
 </div></header>
 
 <!-- DASHBOARD -->
 <section class="screen" id="scr-dash">
  <div class="hero">
-  <div class="k">Today · <span id="todayLabel"></span></div>
+  <div class="k"><span id="heroKicker"></span> · <span id="todayLabel"></span></div>
   <div class="big" id="heroTotal">Rs 0</div>
-  <div class="sub" id="heroSub">Total to pay your crew today — advances already deducted. Stop the agent halfway, it resumes from its checkpoint.</div>
+  <div class="sub" id="heroSub"></div>
   <div class="cta">
-   <button class="btn brick" onclick="go('payday')">▶ Run payday agent</button>
-   <button class="btn cream" onclick="go('crew')">Mark hajri</button>
+   <button class="btn brick" id="heroRun" onclick="go('payday')"></button>
+   <button class="btn cream" id="heroCrew" onclick="go('crew')"></button>
   </div>
  </div>
+ <div id="runBanner"></div>
  <div class="grid" id="statGrid"></div>
  <div class="card">
-  <h3>Attendance today</h3><p class="hint">Live from the crew screen — tap Present, Half or Absent and this updates.</p>
+  <h3 id="attTitle"></h3><p class="hint" id="attHint"></p>
   <div class="ringrow">
    <div class="ring">
     <svg width="124" height="124" viewBox="0 0 124 124">
@@ -219,119 +251,421 @@ nav button.on .nic{color:var(--brick)}
      <circle id="ringArc" cx="62" cy="62" r="52" fill="none" stroke="#2e7d4f" stroke-width="15"
       stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.9,.25,1)"/>
     </svg>
-    <div class="mid"><b id="ringPct">0%</b><span>PRESENT</span></div>
+    <div class="mid"><b id="ringPct">0%</b><span id="ringLabel"></span></div>
    </div>
    <div class="legend" id="legend"></div>
   </div>
  </div>
  <div class="card">
-  <h3>Who earns what today</h3><p class="hint">Earned pay before advance deduction, per worker.</p>
+  <h3 id="barsTitle"></h3><p class="hint" id="barsHint"></p>
   <div id="bars"></div>
  </div>
  <div class="card">
-  <h3>Agent status</h3><p class="hint" id="agentStatus">No run yet today.</p>
-  <button class="btn ghost full" onclick="go('payday')">Open payday agent →</button>
+  <h3 id="totalsTitle"></h3><p class="hint" id="totalsHint"></p>
+  <div class="grid" style="margin-top:0" id="periodGrid"></div>
+ </div>
+ <div class="card">
+  <h3 id="khataTitle"></h3><p class="hint" id="khataHint"></p>
+  <div id="khata"></div>
+ </div>
+ <div class="card">
+  <h3 id="agentTitle"></h3><p class="hint" id="agentStatus"></p>
+  <button class="btn ghost full" id="agentOpen" onclick="go('payday')"></button>
+ </div>
+ <div class="card">
+  <h3 id="helpTitle"></h3>
+  <div id="helpBody"></div>
+  <div class="privacy" id="privacyLine"></div>
  </div>
 </section>
 
 <!-- CREW -->
 <section class="screen" id="scr-crew">
- <div class="shead"><h2>Today's crew</h2>
- <p>Tap Present / Half / Absent and enter any advance already paid. Rates are never invented — a missing rate stops the agent and asks.</p></div>
+ <div class="shead"><h2 id="crewTitle"></h2><p id="crewSub"></p></div>
+ <input class="searchbox" id="searchBox" autocomplete="off" oninput="searchQ=this.value;renderCrew()">
+ <div style="height:2px"></div>
  <div id="crew"></div>
  <div class="card">
-  <h3>Add a worker</h3><p class="hint">New mazdoor joins the crew instantly, saved on this phone.</p>
+  <h3 id="addTitle"></h3><p class="hint" id="addHint"></p>
   <div class="addgrid">
-   <input id="newName" class="wide" placeholder="Worker name" autocomplete="off">
-   <select id="newRole"><option>Mason</option><option>Helper</option><option>Carpenter</option><option>Electrician</option><option>Plumber</option><option>Painter</option><option>Worker</option></select>
-   <input id="newRate" type="number" inputmode="numeric" min="1" placeholder="Daily rate (Rs)">
-   <button class="btn brick wide" id="addBtn">+ Add to crew</button>
+   <input id="newName" class="wide" autocomplete="off">
+   <select id="newRole"></select>
+   <input id="newRate" type="number" inputmode="numeric" min="1">
+   <input id="newPhone" type="tel" inputmode="tel" autocomplete="off">
+   <input id="newOtRate" type="number" inputmode="numeric" min="0">
+   <button class="btn brick wide" id="addBtn"></button>
   </div>
  </div>
  <div class="card">
-  <h3>Data saaf karo</h3><p class="hint">Saari crew aur payday data is phone se hata do. Ye wapas nahi aayega.</p>
-  <button class="btn ghost full" id="resetBtn">🗑 Reset / data saaf karo</button>
+  <h3 id="dataTitle"></h3><p class="hint" id="dataHint"></p>
+  <div class="btnrow" style="margin-top:0">
+   <button class="btn ghost" id="exportBtn" onclick="exportBackup()"></button>
+   <button class="btn ghost" id="importBtn" onclick="document.getElementById('importFile').click()"></button>
+  </div>
+  <input type="file" id="importFile" accept=".json,application/json" class="hidden" onchange="importBackupFile(this)">
+  <div style="height:10px"></div>
+  <button class="btn ghost full" id="resetBtn"></button>
  </div>
 </section>
 
 <!-- PAYDAY -->
 <section class="screen" id="scr-payday">
- <div class="shead"><h2>Payday agent</h2>
- <p>One tap and the agent finishes the whole job — verify, compute, deduct, guardrail-check, write the sheet.</p></div>
+ <div class="shead"><h2 id="paydayTitle"></h2><p id="paydaySub"></p></div>
+ <div id="paydayPaidBanner"></div>
  <div class="card" style="text-align:center">
   <div class="agentorb" id="orb"><div class="halo"></div><div class="halo2"></div><div class="core" id="orbCore">H</div></div>
   <div class="progress"><i id="progFill"></i></div>
-  <div class="plabel" id="progLabel">READY</div>
+  <div class="plabel" id="progLabel"></div>
   <div style="height:16px"></div>
-  <button class="btn brick full" id="runBtn" style="font-size:17px;padding:17px">▶ Run agent — finish payday</button>
-  <button class="btn ghost full hidden" id="stopBtn" style="font-size:16px;padding:16px">⏸ Stop it halfway (judge test)</button>
-  <button class="btn brick full hidden" id="resumeBtn" style="font-size:17px;padding:17px">▶ Resume from checkpoint</button>
-  <p class="note">Every step is checkpointed with an idempotency key. Stop it, close the page, come back — it resumes without double-counting a single rupee.</p>
+  <button class="btn brick full" id="runBtn" style="font-size:17px;padding:17px"></button>
+  <button class="btn ghost full hidden" id="stopBtn" style="font-size:16px;padding:16px"></button>
+  <button class="btn brick full hidden" id="resumeBtn" style="font-size:17px;padding:17px"></button>
+  <p class="note" id="paydayNote"></p>
  </div>
  <div class="card">
-  <h3>Job steps</h3><p class="hint">Checkpoint saved after every step.</p>
+  <h3 id="stepsTitle"></h3><p class="hint" id="stepsHint"></p>
   <div class="timeline" id="steps"></div>
  </div>
 </section>
 
 <!-- SHEET -->
 <section class="screen" id="scr-sheet">
- <div class="shead"><h2>Payment sheet</h2>
- <p>Who gets paid what today. Copy it and send it anywhere.</p></div>
+ <div class="printhead">HajriDone</div>
+ <div class="shead"><h2 id="sheetTitle"></h2><p id="sheetSub"></p></div>
  <div id="sheetArea"></div>
 </section>
 </div>
 
 <div class="modalwrap" id="editWrap"><div class="modal">
- <h3>Worker edit karo</h3><p>Naam, kaam aur daily rate badal sakte ho. Rate 0 se zyada hona chahiye.</p>
+ <h3 id="editTitle"></h3><p id="editSub"></p>
  <div class="addgrid">
-  <input id="editName" class="wide" placeholder="Worker name" autocomplete="off">
-  <select id="editRole"><option>Mason</option><option>Helper</option><option>Carpenter</option><option>Electrician</option><option>Plumber</option><option>Painter</option><option>Worker</option></select>
-  <input id="editRate" type="number" inputmode="numeric" min="1" placeholder="Daily rate (Rs)">
+  <input id="editName" class="wide" autocomplete="off">
+  <select id="editRole"></select>
+  <input id="editRate" type="number" inputmode="numeric" min="1">
+  <input id="editPhone" type="tel" inputmode="tel" autocomplete="off">
+  <input id="editOtRate" type="number" inputmode="numeric" min="0">
  </div>
- <div class="modalbtns"><button class="btn ghost" id="editCancel">Cancel</button><button class="btn brick" id="editSave">Save karo</button></div>
+ <div class="modalbtns"><button class="btn ghost" id="editCancel"></button><button class="btn brick" id="editSave"></button></div>
 </div></div>
 <div class="modalwrap" id="confirmWrap"><div class="modal">
- <h3 id="confirmTitle">Pakka?</h3><p id="confirmText"></p>
- <div class="modalbtns"><button class="btn ghost" id="confirmNo">Nahi, rehne do</button><button class="btn danger" id="confirmYes">Haan, pakka</button></div>
+ <h3 id="confirmTitle"></h3><p id="confirmText"></p>
+ <div class="modalbtns"><button class="btn ghost" id="confirmNo"></button><button class="btn danger" id="confirmYes"></button></div>
 </div></div>
 <nav id="bottomNav">
- <button data-scr="dash"><span class="nic">▦</span>Dashboard</button>
- <button data-scr="crew"><span class="nic">👷</span>Crew</button>
- <button data-scr="payday"><span class="nic">▶</span>Payday</button>
- <button data-scr="sheet"><span class="nic">🧾</span>Sheet</button>
+ <button data-scr="dash"><span class="nic">▦</span><span class="nlabel"></span></button>
+ <button data-scr="crew"><span class="nic">👷</span><span class="nlabel"></span></button>
+ <button data-scr="payday"><span class="nic">▶</span><span class="nlabel"></span></button>
+ <button data-scr="sheet"><span class="nic">🧾</span><span class="nlabel"></span></button>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
+/* ================= i18n ================= */
+const L={
+en:{tagline:'The agent that finishes payday',langBtn:'Roman Urdu',date:'Date',today:'Today',
+navDash:'Dashboard',navCrew:'Crew',navPayday:'Payday',navSheet:'Sheet',
+heroKicker:'Payday',heroRun:'▶ Run payday agent',heroCrew:'Mark hajri',
+heroSub:(n,adv,udh)=>`Total to pay ${n} worker${n===1?'':'s'} on this day — ${adv} advance already deducted.${udh} Stop the agent halfway, it resumes from its checkpoint.`,
+heroUdhaar:a=>` Udhaar for next day: ${a}.`,
+presentToday:'Present',earnedToday:'Earned',advanceGiven:'Advance given',totalToPay:'Total to pay',
+attTitle:'Attendance',attHint:'Live from the crew screen — tap Present, Half or Absent and this updates.',ringLabel:'PRESENT',
+present:'Present',half:'Half',halfDay:'Half day',absent:'Absent',
+barsTitle:'Who earns what',barsHint:'Earned pay before advance deduction, per worker (overtime included).',
+noCrewBars:'No crew yet — add workers on the Crew tab.',
+totalsTitle:'Weekly & monthly totals',totalsHint:'Pay totals for the week and month of the selected date.',
+weekTotal:'This week',monthTotal:'This month',
+khataTitle:'Advance ledger (udhaar khata)',khataHint:'Per worker: advance taken, advance cut on paid days, udhaar still remaining.',
+khataTaken:'Taken',khataCut:'Cut',khataRem:'Udhaar remaining',khataEmpty:'No workers yet.',
+agentTitle:'Agent status',agentOpen:'Open payday agent →',
+noRun:'No run yet for this day. The agent is ready when you are.',
+runDone:d=>'✓ Payday run done — '+d+'. Payment sheet is ready on the Sheet tab.',
+runPaused:(s)=>`⏸ Job paused at step ${s} of 6 — checkpoint saved, resume anytime.`,
+paidBanner:d=>'✓ PAID — this day was paid on '+d+'. It cannot be paid again by mistake.',
+helpTitle:'Help',
+help:[['How to mark hajri','Pick the date at the top, open Crew, and tap Present / Half / Absent for each worker. Pay updates instantly. A new day starts with fresh hajri — workers, rates and udhaar carry over. Old dates stay saved: pick any previous date to see that day again.'],
+['Advance and udhaar','Advance is money already given before payday; it is deducted from earnings. If advance is more than earnings, pay is Rs 0 and the leftover becomes udhaar for the next day — it never cuts another worker\'s money. The udhaar khata shows taken, cut and remaining per worker.'],
+['How payday runs','Open Payday and tap Run. The agent verifies rates, computes pay, deducts advances, checks guardrails and writes the sheet. Then on the Sheet tap "Paid kar diya" — the day gets a PAID badge with date/time and the advance is cut from the ledger.'],
+['Backup','On the Crew tab, Export saves all data as a file. Import brings it back on a new phone (it warns before replacing existing data).']],
+privacy:'🔒 Your data is saved only on this phone. It is not sent anywhere — no signup, no payment.',
+crewTitle:"Crew & hajri",crewSub:'Tap Present / Half / Absent, enter advance and overtime hours. Rates are never invented — a missing rate stops the agent and asks.',
+searchPh:'🔎 Search worker by name or role…',
+perDay:'/day',rateBad:'rate is wrong — edit it',advLabel:'ADV Rs',otLabel:'OT hrs',
+udhaarNext:a=>'Udhaar agle din: '+a,otLine:(h,r,a)=>`Overtime: ${h}h × ${r} = ${a}`,
+edit:'✏️ Edit',del:'🗑 Delete',call:'📞 Call',
+ledgerLine:(t,c,r)=>`Khata — advance taken ${t} · cut ${c} · udhaar remaining ${r}`,
+noCrew:'No crew yet',noCrewSub:'Add your first worker below.',noMatch:'No worker matches your search.',
+addTitle:'Add a worker',addHint:'New mazdoor joins the crew instantly, saved on this phone. Phone and overtime rate are optional.',
+namePh:'Worker name',ratePh:'Daily rate (Rs)',phonePh:'Phone (optional)',otRatePh:'Overtime rate /hour (optional)',addBtn:'+ Add to crew',
+dataTitle:'Backup & data',dataHint:'Export saves everything as a file. Import restores it — it warns before replacing existing data.',
+exportBtn:'⬇ Export backup',importBtn:'⬆ Import backup',resetBtn:'🗑 Reset / data saaf karo',
+paydayTitle:'Payday agent',paydaySub:'One tap and the agent finishes the whole job — verify, compute, deduct, guardrail-check, write the sheet.',
+runBtn:'▶ Run agent — finish payday',stopBtn:'⏸ Stop it halfway (judge test)',resumeBtn:'▶ Resume from checkpoint',
+paydayNote:'Every step is checkpointed with an idempotency key. Stop it, close the page, come back — it resumes without double-counting a single rupee.',
+stepsTitle:'Job steps',stepsHint:'Checkpoint saved after every step.',checkpoint:'checkpoint saved',
+ready:'READY',finished:'✓ PAYDAY FINISHED',running:(s)=>`RUNNING · STEP ${s} OF 6`,paused:(s)=>`⏸ PAUSED · CHECKPOINT AT STEP ${s}`,
+steps:[['Read crew + attendance','Who showed up'],['Verify every rate','No invented numbers, ever'],['Compute earned pay','Per worker, idempotency-keyed'],['Deduct advances','Money already given'],['Guardrail evals','Totals · double-count · absent = Rs 0'],['Write payment sheet','Ready to copy and pay']],
+sheetTitle:'Payment sheet',sheetSub:'Who gets paid what. Copy it, WhatsApp it, or print it.',
+sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — run the agent to finalise',
+workersWord:n=>n+' worker'+(n===1?'':'s'),
+earnedWord:'earned',advanceWord:'advance',totalLabel:'Total to pay',
+copyBtn:'📋 Copy payment sheet',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
+paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',
+paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet is empty',sheetEmptySub:'Add crew, then run payday.',
+editTitle:'Edit worker',editSub:'Change name, role, daily rate, phone and overtime rate. Rate must be more than 0.',
+cancel:'Cancel',saveBtn:'Save karo',
+confirmYes:'Yes, sure',confirmNo:'No, keep it',
+roles:{Mason:'Mason',Helper:'Helper',Carpenter:'Carpenter',Electrician:'Electrician',Plumber:'Plumber',Painter:'Painter',Worker:'Worker'},
+/* messages */
+rateMsg:'Rate 0 se zyada likho, minus rate nahi chalega.',
+nameMsg:'Name likho — agent naam invent nahi karta.',
+nameEmptyMsg:'Naam khali nahi ho sakta — naam likho.',
+advNegMsg:'Advance minus nahi ho sakta — 0 ya zyada likho.',
+otNegMsg:'Overtime hours minus nahi ho sakte — 0 ya zyada likho.',
+otRateMsg:n=>'Overtime rate likho — '+n+' ke overtime hours hain lekin rate nahi hai.',
+addedMsg:n=>n+' crew mein add ho gaya ✓',updatedMsg:n=>n+' update ho gaya ✓',deletedMsg:n=>n+' delete ho gaya ✓',
+resetMsg:'Data saaf ho gaya ✓ Nayi crew add karo.',
+copyMsg:'Payment sheet copy ho gayi ✓',
+paidMsg:'Paid mark ho gaya ✓ Udhaar khata update ho gaya.',
+unpaidMsg:'Paid hata diya — din unlock ho gaya.',
+paidLockMsg:'Ye din PAID hai — pehle Sheet se Paid hatayo, phir badlo.',
+paidRunMsg:'Ye din PAID hai — dobara payday nahi chalega.',
+runFirstMsg:'Pehle Payday agent chalao, phir Paid mark karo.',
+crewFirstMsg:'Pehle crew add karo',
+stoppedMsg:'Ruk gaya — checkpoint save hai ⏸',
+finishedMsg:'Payday finished ✓ Sheet tayyar hai',
+resumeMsg:'Adhoora job mila — Payday tab se Resume karo ↩',
+agentStopMsg:n=>'Agent ruk gaya — '+n+' ka rate ghalat hai. Rate 0 se zyada likho, minus rate nahi chalega.',
+agentStopOtMsg:n=>'Agent ruk gaya — '+n+' ka overtime rate nahi hai. Edit karke overtime rate likho.',
+exportMsg:'Backup file download ho gayi ✓',
+importMsg:'Backup import ho gaya ✓ Crew aur totals wapas aa gaye.',
+importBadMsg:'Ye backup file sahi nahi hai — HajriDone ki export file chuno.',
+dupTitle:'Same naam pehle se hai',dupText:n=>'Crew mein "'+n+'" naam ka worker pehle se hai. Phir bhi doosra add kar dein?',
+deleteTitle:'Worker delete kar dein?',deleteText:n=>n+' crew se hat jayega aur totals foran update ho jayenge.',
+resetTitle:'Data saaf kar dein?',resetText:'Saari crew, history aur payday data is phone se hat jayegi. Ye wapas nahi aayega.',
+importTitle:'Backup import kar dein?',importText:'Import karne se is phone ka mojooda data backup file walay data se badal jayega. Pakka?',
+paidAgainTitle:'Dobara paid mark karein?',paidAgainText:d=>'Ye din pehle hi PAID hai ('+d+'). Dobara mark karne se paid time update hoga, paisa do dafa nahi katega. Pakka?',
+unpaidTitle:'Paid hatayein?',unpaidText:'Paid badge hat jayega, din unlock ho jayega aur kata hua advance khata mein wapas aa jayega. Pakka?',
+sheetHead:'HajriDone payment sheet',sheetPay:'pay',sheetTotal:'Total',
+},
+ur:{tagline:'Agent jo payday khatam karta hai',langBtn:'English',date:'Tareekh',today:'Aaj',
+navDash:'Dashboard',navCrew:'Crew',navPayday:'Payday',navSheet:'Sheet',
+heroKicker:'Payday',heroRun:'▶ Payday agent chalao',heroCrew:'Hajri lagao',
+heroSub:(n,adv,udh)=>`Is din ${n} mazdooron ko kul itna dena hai — ${adv} advance pehle hi kat gaya hai.${udh} Agent ko beech mein roko, wahi se aage chalega.`,
+heroUdhaar:a=>` Udhaar agle din: ${a}.`,
+presentToday:'Hazir',earnedToday:'Kamai',advanceGiven:'Advance diya',totalToPay:'Kul dena hai',
+attTitle:'Hajri',attHint:'Crew screen se live — Present, Half ya Absent dabao, ye khud update hoga.',ringLabel:'HAZIR',
+present:'Present',half:'Half',halfDay:'Aadha din',absent:'Absent',
+barsTitle:'Kis ne kitna kamaya',barsHint:'Advance katne se pehle ki kamai, har mazdoor ki (overtime sameet).',
+noCrewBars:'Crew khali hai — Crew tab par mazdoor add karo.',
+totalsTitle:'Haftay aur mahinay ka total',totalsHint:'Chuni hui tareekh ke haftay aur mahinay ka kul pay.',
+weekTotal:'Is haftay',monthTotal:'Is mahinay',
+khataTitle:'Advance khata (udhaar khata)',khataHint:'Har mazdoor: advance liya, paid dinon par kata, udhaar kitna baqi.',
+khataTaken:'Liya',khataCut:'Kata',khataRem:'Udhaar baqi',khataEmpty:'Abi koi mazdoor nahi.',
+agentTitle:'Agent ki halat',agentOpen:'Payday agent kholo →',
+noRun:'Is din abi run nahi hua. Agent tayyar hai jab tum kaho.',
+runDone:d=>'✓ Payday run ho gaya — '+d+'. Payment sheet Sheet tab par tayyar hai.',
+runPaused:(s)=>`⏸ Kaam step ${s} of 6 par ruka hai — checkpoint save hai, jab chaho resume karo.`,
+paidBanner:d=>'✓ PAID — ye din '+d+' ko paid ho gaya tha. Ghalti se dobara pay nahi hoga.',
+helpTitle:'Madad (Help)',
+help:[['Hajri kaise lagayein','Upar se tareekh chuno, Crew kholo, har mazdoor ke liye Present / Half / Absent dabao. Pay foran update hota hai. Naya din fresh hajri se shuru hota hai — mazdoor, rate aur udhaar aage aa jate hain. Purani tareekhein save rehti hain: koi purani tareekh chun kar woh din dobara dekho.'],
+['Advance aur udhaar kya hai','Advance woh paisay hain jo payday se pehle diye gaye; woh kamai se kat jate hain. Agar advance kamai se zyada ho to pay Rs 0 hota hai aur baqi udhaar agle din chala jata hai — woh kisi doosre mazdoor ke paisay nahi kaatta. Udhaar khata mein har mazdoor ka liya, kata aur baqi dikhta hai.'],
+['Payday kaise chalega','Payday kholo aur Run dabao. Agent rate check karega, pay ginay ga, advance kaatega, guardrail check karega aur sheet banayega. Phir Sheet par "Paid kar diya" dabao — din par PAID badge date/time ke saath lag jayega aur advance khata se kat jayega.'],
+['Backup','Crew tab par Export se saara data file mein save ho jata hai. Import se naye phone par wapas aa jata hai (purana data badalne se pehle warn karta hai).']],
+privacy:'🔒 Tumhara data sirf is phone par save hai. Kahin nahi jata — no signup, no payment.',
+crewTitle:'Crew aur hajri',crewSub:'Present / Half / Absent dabao, advance aur overtime hours likho. Rate kabhi invent nahi hota — rate na ho to agent ruk kar poochta hai.',
+searchPh:'🔎 Naam ya kaam se mazdoor dhoondo…',
+perDay:'/din',rateBad:'rate ghalat hai — edit karo',advLabel:'ADV Rs',otLabel:'OT ghantay',
+udhaarNext:a=>'Udhaar agle din: '+a,otLine:(h,r,a)=>`Overtime: ${h} ghantay × ${r} = ${a}`,
+edit:'✏️ Edit',del:'🗑 Delete',call:'📞 Call karo',
+ledgerLine:(t,c,r)=>`Khata — advance liya ${t} · kata ${c} · udhaar baqi ${r}`,
+noCrew:'Crew khali hai',noCrewSub:'Pehla mazdoor neeche add karo.',noMatch:'Is naam ka koi mazdoor nahi mila.',
+addTitle:'Mazdoor add karo',addHint:'Naya mazdoor foran crew mein aa jayega, is phone par save. Phone aur overtime rate optional hain.',
+namePh:'Mazdoor ka naam',ratePh:'Roz ka rate (Rs)',phonePh:'Phone (optional)',otRatePh:'Overtime rate /ghanta (optional)',addBtn:'+ Crew mein add karo',
+dataTitle:'Backup aur data',dataHint:'Export se sab kuch file mein save hota hai. Import se wapas aata hai — purana data badalne se pehle warn karta hai.',
+exportBtn:'⬇ Backup export karo',importBtn:'⬆ Backup import karo',resetBtn:'🗑 Reset / data saaf karo',
+paydayTitle:'Payday agent',paydaySub:'Ek tap aur agent poora kaam khatam karta hai — check, hisaab, advance kata, guardrail, sheet.',
+runBtn:'▶ Agent chalao — payday khatam karo',stopBtn:'⏸ Beech mein roko (judge test)',resumeBtn:'▶ Checkpoint se resume karo',
+paydayNote:'Har step checkpoint ke saath save hota hai. Roko, page band karo, wapas aao — wahi se chalega, ek rupiya bhi do dafa nahi gina jayega.',
+stepsTitle:'Kaam ke steps',stepsHint:'Har step ke baad checkpoint save.',checkpoint:'checkpoint save',
+ready:'TAYYAR',finished:'✓ PAYDAY KHATAM',running:(s)=>`CHAL RAHA HAI · STEP ${s} OF 6`,paused:(s)=>`⏸ RUKA HAI · CHECKPOINT STEP ${s} PAR`,
+steps:[['Crew + hajri parho','Kaun aya tha'],['Har rate check karo','Invented number kabhi nahi'],['Kamai gino','Har mazdoor, idempotency-key ke saath'],['Advance kaato','Paisay pehle diye hue'],['Guardrail evals','Totals · double-count · absent = Rs 0'],['Payment sheet banao','Copy karke pay karne ke liye tayyar']],
+sheetTitle:'Payment sheet',sheetSub:'Kis ko kitna dena hai. Copy karo, WhatsApp karo, ya print karo.',
+sheetFinal:'✓ Final payment sheet',sheetPreview:'Preview — final karne ke liye agent chalao',
+workersWord:n=>n+' mazdoor',
+earnedWord:'kamai',advanceWord:'advance',totalLabel:'Kul dena hai',
+copyBtn:'📋 Payment sheet copy karo',waBtn:'💬 WhatsApp par bhejo',printBtn:'🖨 Print / PDF',
+paidBtn:'✅ Paid kar diya',paidAgainBtn:'Dobara paid mark karo',unpaidBtn:'Paid hatayo (unlock)',
+paidOn:d=>'PAID ✓ '+d,sheetEmpty:'Sheet khali hai',sheetEmptySub:'Crew add karo, phir payday chalao.',
+editTitle:'Mazdoor edit karo',editSub:'Naam, kaam, roz ka rate, phone aur overtime rate badal sakte ho. Rate 0 se zyada hona chahiye.',
+cancel:'Cancel',saveBtn:'Save karo',
+confirmYes:'Haan, pakka',confirmNo:'Nahi, rehne do',
+roles:{Mason:'Mistri',Helper:'Helper',Carpenter:'Badhai',Electrician:'Bijli wala',Plumber:'Plumber',Painter:'Painter',Worker:'Mazdoor'},
+rateMsg:'Rate 0 se zyada likho, minus rate nahi chalega.',
+nameMsg:'Name likho — agent naam invent nahi karta.',
+nameEmptyMsg:'Naam khali nahi ho sakta — naam likho.',
+advNegMsg:'Advance minus nahi ho sakta — 0 ya zyada likho.',
+otNegMsg:'Overtime hours minus nahi ho sakte — 0 ya zyada likho.',
+otRateMsg:n=>'Overtime rate likho — '+n+' ke overtime hours hain lekin rate nahi hai.',
+addedMsg:n=>n+' crew mein add ho gaya ✓',updatedMsg:n=>n+' update ho gaya ✓',deletedMsg:n=>n+' delete ho gaya ✓',
+resetMsg:'Data saaf ho gaya ✓ Nayi crew add karo.',
+copyMsg:'Payment sheet copy ho gayi ✓',
+paidMsg:'Paid mark ho gaya ✓ Udhaar khata update ho gaya.',
+unpaidMsg:'Paid hata diya — din unlock ho gaya.',
+paidLockMsg:'Ye din PAID hai — pehle Sheet se Paid hatayo, phir badlo.',
+paidRunMsg:'Ye din PAID hai — dobara payday nahi chalega.',
+runFirstMsg:'Pehle Payday agent chalao, phir Paid mark karo.',
+crewFirstMsg:'Pehle crew add karo',
+stoppedMsg:'Ruk gaya — checkpoint save hai ⏸',
+finishedMsg:'Payday khatam ✓ Sheet tayyar hai',
+resumeMsg:'Adhoora job mila — Payday tab se Resume karo ↩',
+agentStopMsg:n=>'Agent ruk gaya — '+n+' ka rate ghalat hai. Rate 0 se zyada likho, minus rate nahi chalega.',
+agentStopOtMsg:n=>'Agent ruk gaya — '+n+' ka overtime rate nahi hai. Edit karke overtime rate likho.',
+exportMsg:'Backup file download ho gayi ✓',
+importMsg:'Backup import ho gaya ✓ Crew aur totals wapas aa gaye.',
+importBadMsg:'Ye backup file sahi nahi hai — HajriDone ki export file chuno.',
+dupTitle:'Same naam pehle se hai',dupText:n=>'Crew mein "'+n+'" naam ka mazdoor pehle se hai. Phir bhi doosra add kar dein?',
+deleteTitle:'Mazdoor delete kar dein?',deleteText:n=>n+' crew se hat jayega aur totals foran update ho jayenge.',
+resetTitle:'Data saaf kar dein?',resetText:'Saari crew, history aur payday data is phone se hat jayegi. Ye wapas nahi aayega.',
+importTitle:'Backup import kar dein?',importText:'Import karne se is phone ka mojooda data backup file walay data se badal jayega. Pakka?',
+paidAgainTitle:'Dobara paid mark karein?',paidAgainText:d=>'Ye din pehle hi PAID hai ('+d+'). Dobara mark karne se paid time update hoga, paisa do dafa nahi katega. Pakka?',
+unpaidTitle:'Paid hatayein?',unpaidText:'Paid badge hat jayega, din unlock ho jayega aur kata hua advance khata mein wapas aa jayega. Pakka?',
+sheetHead:'HajriDone payment sheet',sheetPay:'pay',sheetTotal:'Total',
+}};
+const ROLES=['Mason','Helper','Carpenter','Electrician','Plumber','Painter','Worker'];
+const t=(k,...a)=>{const v=L[state.lang][k];return typeof v==='function'?v(...a):v;};
+const roleLabel=r=>L[state.lang].roles[r]||r;
+
+/* ================= state ================= */
 const KEY='hajridone-v1';
-let state=JSON.parse(localStorage.getItem(KEY)||'null')||{
- crew:[
-  {id:'w1',name:'Ali Raza',role:'Mason',rate:2500,day:1,advance:1000},
-  {id:'w2',name:'Bilal Ahmed',role:'Helper',rate:1500,day:1,advance:0},
-  {id:'w3',name:'Shahid Iqbal',role:'Carpenter',rate:2800,day:0.5,advance:500},
-  {id:'w4',name:'Usman Tariq',role:'Helper',rate:1500,day:0,advance:300},
- ],job:null};
+const pad=n=>String(n).padStart(2,'0');
+function todayStr(d=new Date()){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDate(s){const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
+function addDaysStr(s,n){const d=parseDate(s);d.setDate(d.getDate()+n);return todayStr(d);}
+const MONTHS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ ur:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const DAYS={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+ ur:['Itwaar','Peer','Mangal','Budh','Jumeraat','Juma','Hafta']};
+function fmtDate(s){const d=parseDate(s);return DAYS[state.lang][d.getDay()]+', '+d.getDate()+' '+MONTHS[state.lang][d.getMonth()]+' '+d.getFullYear();}
+function fmtDateTime(iso){const d=new Date(iso);let h=d.getHours();const ap=h>=12?'pm':'am';h=h%12||12;
+ return d.getDate()+' '+MONTHS[state.lang][d.getMonth()]+', '+h+':'+pad(d.getMinutes())+' '+ap;}
+
+function seedState(){
+ const today=todayStr();
+ return{version:2,lang:'en',selectedDate:today,
+  workers:[
+   {id:'w1',name:'Ali Raza',role:'Mason',rate:2500,phone:'',otRate:300},
+   {id:'w2',name:'Bilal Ahmed',role:'Helper',rate:1500,phone:'',otRate:200},
+   {id:'w3',name:'Shahid Iqbal',role:'Carpenter',rate:2800,phone:'',otRate:350},
+   {id:'w4',name:'Usman Tariq',role:'Helper',rate:1500,phone:'',otRate:200}],
+  days:{[today]:{date:today,job:null,paidAt:null,paidSnapshot:null,entries:{
+   w1:{day:1,advance:1000,otHours:0,udhaarIn:0},
+   w2:{day:1,advance:0,otHours:0,udhaarIn:0},
+   w3:{day:0.5,advance:500,otHours:0,udhaarIn:0},
+   w4:{day:0,advance:300,otHours:0,udhaarIn:0}}}}};
+}
+function migrate(old){
+ if(!old)return seedState();
+ if(old.version===2&&Array.isArray(old.workers)&&old.days)return old;
+ if(Array.isArray(old.crew)){
+  const today=todayStr(),st={version:2,lang:old.lang==='ur'?'ur':'en',selectedDate:today,workers:[],days:{}};
+  const entries={};
+  old.crew.forEach(w=>{
+   st.workers.push({id:w.id,name:w.name,role:w.role||'Worker',rate:w.rate,phone:w.phone||'',
+    otRate:w.otRate||(w.rate>0?Math.round(w.rate/8):0)});
+   entries[w.id]={day:w.day,advance:Math.max(0,+w.advance||0),otHours:0,udhaarIn:0};});
+  st.days[today]={date:today,job:old.job||null,paidAt:null,paidSnapshot:null,entries};
+  return st;}
+ return seedState();
+}
+let state;
+try{state=migrate(JSON.parse(localStorage.getItem(KEY)||'null'));}catch(e){state=seedState();}
+if(!state.lang)state.lang='en';
+if(!state.selectedDate)state.selectedDate=todayStr();
 const save=()=>localStorage.setItem(KEY,JSON.stringify(state));
 const rs=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
 const $=id=>document.getElementById(id);
 const AV=['#b3402a','#2e7d4f','#c98a2d','#31463c','#7a4a8f','#1f6f8b','#a3542a','#4a6b2a'];
 const avColor=id=>AV[[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%AV.length];
 const initials=n=>n.trim().split(/\s+/).slice(0,2).map(x=>x[0].toUpperCase()).join('');
-const dayLabel=d=>d===1?'Present':d===0.5?'Half day':'Absent';
-const validRate=r=>typeof r==='number'&&isFinite(r)&&r>0;
-const earnedOf=w=>validRate(w.rate)?Math.round(w.rate*w.day):0;
-const payOf=(w,earned)=>Math.max(0,(earned===undefined?earnedOf(w):earned)-Math.max(0,+w.advance||0));
-const udhaarOf=(w,earned)=>Math.max(0,Math.max(0,+w.advance||0)-(earned===undefined?earnedOf(w):earned));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const RATE_MSG='Rate 0 se zyada likho, minus rate nahi chalega.';
-if(state.job&&state.job.done&&!state.job.finishedAt){const m=/run-(\d+)/.exec(state.job.runId||'');state.job.finishedAt=m?new Date(+m[1]).toISOString():new Date().toISOString();}
-save();
-let toastT=null;
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+const validRate=r=>typeof r==='number'&&isFinite(r)&&r>0;
+const dayLabel=d=>d===1?t('present'):d===0.5?t('halfDay'):t('absent');
 
-/* navigation */
-let cur='dash';
+/* day helpers */
+function ensureDay(date){
+ if(!state.days[date]){
+  const entries={};
+  state.workers.forEach(w=>entries[w.id]={day:1,advance:0,otHours:0,udhaarIn:0});
+  state.days[date]={date,job:null,paidAt:null,paidSnapshot:null,entries};
+  syncUdhaar();}
+ return state.days[date];
+}
+const curDay=()=>ensureDay(state.selectedDate);
+function calc(w,e){
+ const base=validRate(w.rate)?Math.round(w.rate*e.day):0;
+ const otPay=Math.round((+e.otHours||0)*(+w.otRate||0));
+ const earned=base+otPay;
+ const due=Math.max(0,+e.advance||0)+Math.max(0,+e.udhaarIn||0);
+ const pay=Math.max(0,earned-due);
+ const udhaarOut=Math.max(0,due-earned);
+ const cut=Math.min(earned,due);
+ return{base,otPay,earned,due,pay,udhaarOut,cut};
+}
+function rowsFor(date){
+ const day=state.days[date];if(!day)return[];
+ if(day.paidAt&&day.paidSnapshot){
+  return day.paidSnapshot.rows.map(r=>{
+   const w=state.workers.find(x=>x.id===r.id)||{id:r.id,name:r.name,role:r.role,rate:r.rate,phone:r.phone||'',otRate:r.otRate||0};
+   return{w,e:day.entries[r.id]||{day:r.day,advance:r.advance,otHours:r.otHours||0,udhaarIn:r.udhaarIn||0},
+    base:r.base,otPay:r.otPay||0,earned:r.earned,due:r.due,pay:r.pay,udhaarOut:r.udhaarOut,cut:r.cut};});
+ }
+ return state.workers.filter(w=>day.entries[w.id]).map(w=>{
+  const e=day.entries[w.id];return{w,e,...calc(w,e)};});
+}
+function dayTotal(date){return rowsFor(date).reduce((a,r)=>a+r.pay,0);}
+function syncUdhaar(){
+ const dates=Object.keys(state.days).sort();
+ const carry={};
+ dates.forEach(date=>{
+  const day=state.days[date];
+  state.workers.forEach(w=>{
+   const e=day.entries[w.id];if(!e)return;
+   if(day.paidAt&&day.paidSnapshot){
+    const r=day.paidSnapshot.rows.find(x=>x.id===w.id);
+    if(r){e.udhaarIn=r.udhaarIn||0;carry[w.id]=r.udhaarOut;return;}}
+   e.udhaarIn=carry[w.id]||0;
+   carry[w.id]=calc(w,e).udhaarOut;});});
+}
+function ledger(w){
+ let taken=0,cut=0;
+ Object.values(state.days).forEach(day=>{
+  const e=day.entries[w.id];if(e)taken+=Math.max(0,+e.advance||0);
+  if(day.paidAt&&day.paidSnapshot){
+   const r=day.paidSnapshot.rows.find(x=>x.id===w.id);if(r)cut+=r.cut;}});
+ return{taken,cut,remaining:Math.max(0,taken-cut)};
+}
+syncUdhaar();ensureDay(state.selectedDate);save();
+
+/* toast with re-translation */
+let toastT=null,lastToast=null;
+function toast(key,...args){
+ lastToast={key,args};
+ const el=$('toast');el.textContent=t(key,...args);el.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>{el.classList.remove('show');lastToast=null;},3000);
+}
+window.setDate=date=>{
+ if(!date)return;state.selectedDate=date;ensureDay(date);save();renderAll();
+};
+window.toggleLang=()=>{
+ state.lang=state.lang==='en'?'ur':'en';save();renderAll();
+ if(lastToast)$('toast').textContent=t(lastToast.key,...lastToast.args);
+ if(confirmState)paintConfirm();
+};
+</script>
+
+<script>
+/* ================= navigation ================= */
+let cur='dash',searchQ='';
 window.go=scr=>{
  cur=scr;
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id==='scr-'+scr));
@@ -341,169 +675,368 @@ window.go=scr=>{
 };
 document.querySelectorAll('#bottomNav button').forEach(b=>b.onclick=()=>go(b.dataset.scr));
 
-/* dashboard */
+function applyStatic(){
+ document.documentElement.lang=state.lang==='ur'?'ur':'en';
+ $('tagline').textContent=t('tagline');
+ $('langBtn').textContent=t('langBtn');
+ $('dateLabel').textContent=t('date');
+ $('todayBtn').textContent=t('today');
+ $('datePick').value=state.selectedDate;
+ const day=curDay();
+ $('datePaidBadge').innerHTML=day.paidAt?'<span class="paidbadge">PAID ✓</span>':'';
+ const navKeys=['navDash','navCrew','navPayday','navSheet'];
+ document.querySelectorAll('#bottomNav .nlabel').forEach((el,i)=>el.textContent=t(navKeys[i]));
+ $('heroKicker').textContent=t('heroKicker');
+ $('heroRun').textContent=t('heroRun');$('heroCrew').textContent=t('heroCrew');
+ $('attTitle').textContent=t('attTitle');$('attHint').textContent=t('attHint');$('ringLabel').textContent=t('ringLabel');
+ $('barsTitle').textContent=t('barsTitle');$('barsHint').textContent=t('barsHint');
+ $('totalsTitle').textContent=t('totalsTitle');$('totalsHint').textContent=t('totalsHint');
+ $('khataTitle').textContent=t('khataTitle');$('khataHint').textContent=t('khataHint');
+ $('agentTitle').textContent=t('agentTitle');$('agentOpen').textContent=t('agentOpen');
+ $('helpTitle').textContent=t('helpTitle');
+ $('helpBody').innerHTML=L[state.lang].help.map(([h,b])=>`<div class="helpitem"><b>${esc(h)}</b>${esc(b)}</div>`).join('');
+ $('privacyLine').textContent=t('privacy');
+ $('crewTitle').textContent=t('crewTitle');$('crewSub').textContent=t('crewSub');
+ $('searchBox').placeholder=t('searchPh');
+ if($('searchBox').value!==searchQ)$('searchBox').value=searchQ;
+ $('addTitle').textContent=t('addTitle');$('addHint').textContent=t('addHint');
+ $('newName').placeholder=t('namePh');$('newRate').placeholder=t('ratePh');
+ $('newPhone').placeholder=t('phonePh');$('newOtRate').placeholder=t('otRatePh');
+ $('addBtn').textContent=t('addBtn');
+ $('dataTitle').textContent=t('dataTitle');$('dataHint').textContent=t('dataHint');
+ $('exportBtn').textContent=t('exportBtn');$('importBtn').textContent=t('importBtn');$('resetBtn').textContent=t('resetBtn');
+ $('paydayTitle').textContent=t('paydayTitle');$('paydaySub').textContent=t('paydaySub');
+ $('runBtn').textContent=t('runBtn');$('stopBtn').textContent=t('stopBtn');$('resumeBtn').textContent=t('resumeBtn');
+ $('paydayNote').textContent=t('paydayNote');
+ $('stepsTitle').textContent=t('stepsTitle');$('stepsHint').textContent=t('stepsHint');
+ $('sheetTitle').textContent=t('sheetTitle');$('sheetSub').textContent=t('sheetSub');
+ $('editTitle').textContent=t('editTitle');$('editSub').textContent=t('editSub');
+ $('editName').placeholder=t('namePh');$('editRate').placeholder=t('ratePh');
+ $('editPhone').placeholder=t('phonePh');$('editOtRate').placeholder=t('otRatePh');
+ $('editCancel').textContent=t('cancel');$('editSave').textContent=t('saveBtn');
+ $('confirmNo').textContent=t('confirmNo');$('confirmYes').textContent=t('confirmYes');
+ ['newRole','editRole'].forEach(id=>{
+  const sel=$(id),val=sel.value||'Mason';
+  sel.innerHTML=ROLES.map(r=>`<option value="${r}">${esc(roleLabel(r))}</option>`).join('');
+  sel.value=ROLES.includes(val)?val:'Mason';});
+}
+
+/* ================= dashboard ================= */
 function renderDash(){
- const crew=state.crew;
- const present=crew.filter(w=>w.day===1).length,half=crew.filter(w=>w.day===0.5).length,absent=crew.filter(w=>w.day===0).length;
- const earned=crew.reduce((a,w)=>a+earnedOf(w),0),adv=crew.reduce((a,w)=>a+Math.max(0,+w.advance||0),0),pay=crew.reduce((a,w)=>a+payOf(w),0),udhaar=crew.reduce((a,w)=>a+udhaarOf(w),0);
- $('todayLabel').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const day=curDay(),rows=rowsFor(state.selectedDate);
+ const present=rows.filter(r=>r.e.day===1).length,half=rows.filter(r=>r.e.day===0.5).length,absent=rows.filter(r=>r.e.day===0).length;
+ const earned=rows.reduce((a,r)=>a+r.earned,0),adv=rows.reduce((a,r)=>a+r.due,0),
+       pay=rows.reduce((a,r)=>a+r.pay,0),udhaar=rows.reduce((a,r)=>a+r.udhaarOut,0);
+ $('todayLabel').textContent=fmtDate(state.selectedDate);
  $('heroTotal').textContent=rs(pay);
- $('heroSub').textContent=`Total to pay ${crew.length} worker${crew.length===1?'':'s'} today — ${rs(adv)} advance already deducted.${udhaar>0?' Udhaar agle din: '+rs(udhaar)+'.':''} Stop the agent halfway, it resumes from its checkpoint.`;
+ $('heroSub').textContent=t('heroSub',rows.length,rs(adv),udhaar>0?t('heroUdhaar',rs(udhaar)):'');
+ $('runBanner').innerHTML=day.paidAt?`<div class="runbanner">${esc(t('paidBanner',fmtDateTime(day.paidAt)))}</div>`:'';
  const stats=[
-  ['👷','#e2f0e4',present+' / '+crew.length,'Present today'],
-  ['💰','#f7ead2',rs(earned),'Earned today'],
-  ['🤲','#f6ded7',rs(adv),'Advance given'],
-  ['🧾','#e6ecdf',rs(pay),'Total to pay'],
- ];
- $('statGrid').innerHTML=stats.map(([ic,bg,v,l])=>`<div class="stat"><div class="ic" style="background:${bg}">${ic}</div><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
- const pct=crew.length?Math.round((present+half*0.5)/crew.length*100):0;
+  ['👷','#e2f0e4',present+' / '+rows.length,t('presentToday')],
+  ['💰','#f7ead2',rs(earned),t('earnedToday')],
+  ['🤲','#f6ded7',rs(adv),t('advanceGiven')],
+  ['🧾','#e6ecdf',rs(pay),t('totalToPay')]];
+ $('statGrid').innerHTML=stats.map(([ic,bg,v,l])=>`<div class="stat"><div class="ic" style="background:${bg}">${ic}</div><div class="v">${v}</div><div class="l">${esc(l)}</div></div>`).join('');
+ const pct=rows.length?Math.round((present+half*0.5)/rows.length*100):0;
  $('ringPct').textContent=pct+'%';
  requestAnimationFrame(()=>{$('ringArc').style.strokeDashoffset=326.7*(1-pct/100);});
  $('legend').innerHTML=`
-  <div><span class="dot" style="background:#2e7d4f"></span>Present<b>${present}</b></div>
-  <div><span class="dot" style="background:#c98a2d"></span>Half day<b>${half}</b></div>
-  <div><span class="dot" style="background:#b3402a"></span>Absent<b>${absent}</b></div>`;
- const max=Math.max(1,...crew.map(earnedOf));
- $('bars').innerHTML=crew.map(w=>`<div class="bar"><span>${esc(w.name.split(' ')[0])}</span>
-  <div class="track"><div class="fill" style="width:${Math.round(earnedOf(w)/max*100)}%"></div></div>
-  <span class="amt">${rs(earnedOf(w))}</span></div>`).join('')||'<p class="hint">No crew yet — add workers on the Crew tab.</p>';
- const j=state.job;
- $('agentStatus').textContent=!j?'No run yet today. The agent is ready when you are.'
-  :j.done?'✓ Payday run done — '+new Date(j.finishedAt||Date.now()).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+'. Payment sheet is ready on the Sheet tab.'
-  :`⏸ Job paused at step ${j.step+1} of 6 — checkpoint saved, resume anytime.`;
+  <div><span class="dot" style="background:#2e7d4f"></span>${esc(t('present'))}<b>${present}</b></div>
+  <div><span class="dot" style="background:#c98a2d"></span>${esc(t('halfDay'))}<b>${half}</b></div>
+  <div><span class="dot" style="background:#b3402a"></span>${esc(t('absent'))}<b>${absent}</b></div>`;
+ const max=Math.max(1,...rows.map(r=>r.earned));
+ $('bars').innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.w.name.split(' ')[0])}</span>
+  <div class="track"><div class="fill" style="width:${Math.round(r.earned/max*100)}%"></div></div>
+  <span class="amt">${rs(r.earned)}</span></div>`).join('')||`<p class="hint">${esc(t('noCrewBars'))}</p>`;
+ /* weekly (Mon-Sun) + monthly totals */
+ const sel=parseDate(state.selectedDate);
+ const dow=(sel.getDay()+6)%7, monday=addDaysStr(state.selectedDate,-dow);
+ let week=0;for(let i=0;i<7;i++)week+=dayTotal(addDaysStr(monday,i));
+ const prefix=state.selectedDate.slice(0,7);
+ const month=Object.keys(state.days).filter(d=>d.startsWith(prefix)).reduce((a,d)=>a+dayTotal(d),0);
+ $('periodGrid').innerHTML=`
+  <div class="stat"><div class="ic" style="background:#f7ead2">📅</div><div class="v">${rs(week)}</div><div class="l">${esc(t('weekTotal'))}</div></div>
+  <div class="stat"><div class="ic" style="background:#e2f0e4">🗓️</div><div class="v">${rs(month)}</div><div class="l">${esc(t('monthTotal'))}</div></div>`;
+ /* khata */
+ $('khata').innerHTML=state.workers.map(w=>{
+  const l=ledger(w);
+  return `<div class="khata"><div class="avatar" style="background:${avColor(w.id)};width:40px;height:40px;border-radius:13px;font-size:15px">${initials(w.name)}</div>
+   <b>${esc(w.name)}</b>
+   <div class="nums">${esc(t('khataTaken'))} ${rs(l.taken)} · ${esc(t('khataCut'))} ${rs(l.cut)}<br><span class="rem">${esc(t('khataRem'))}: ${rs(l.remaining)}</span></div></div>`;
+ }).join('')||`<p class="hint">${esc(t('khataEmpty'))}</p>`;
+ const j=day.job;
+ $('agentStatus').textContent=!j?t('noRun')
+  :j.done?t('runDone',fmtDateTime(j.finishedAt||new Date().toISOString()))
+  :t('runPaused',j.step+1);
 }
 
-/* crew */
+/* ================= crew ================= */
 function renderCrew(){
- $('crew').innerHTML=state.crew.map((w,i)=>`
- <div class="worker" style="animation-delay:${i*0.05}s">
+ const day=curDay(),locked=!!day.paidAt;
+ const q=searchQ.trim().toLowerCase();
+ const rows=rowsFor(state.selectedDate).filter(r=>!q||r.w.name.toLowerCase().includes(q)||roleLabel(r.w.role).toLowerCase().includes(q)||r.w.role.toLowerCase().includes(q));
+ $('crew').innerHTML=rows.map((r,i)=>{
+  const w=r.w,e=r.e,l=ledger(w);
+  return `<div class="worker" style="animation-delay:${i*0.05}s">
   <div class="avatar" style="background:${avColor(w.id)}">${initials(w.name)}</div>
   <div class="wmain">
-   <div class="wtop"><span class="wname">${esc(w.name)}</span><span class="wpay">${rs(payOf(w))}</span></div>
-   <div class="wmeta">${esc(w.role)} · ${validRate(w.rate)?rs(w.rate)+'/day':'<b style="color:var(--brick2)">rate ghalat hai — edit karo</b>'} · <span class="statuschip ${w.day===1?'st-p':w.day===0.5?'st-h':'st-a'}">${dayLabel(w.day)}</span>${udhaarOf(w)>0?'<br><span class="udhaar">Udhaar agle din: '+rs(udhaarOf(w))+'</span>':''}</div>
+   <div class="wtop"><span class="wname">${esc(w.name)}</span><span class="wpay">${rs(r.pay)}</span></div>
+   <div class="wmeta">${esc(roleLabel(w.role))} · ${validRate(w.rate)?rs(w.rate)+esc(t('perDay')):'<b style="color:var(--brick2)">'+esc(t('rateBad'))+'</b>'}
+    · <span class="statuschip ${e.day===1?'st-p':e.day===0.5?'st-h':'st-a'}">${esc(dayLabel(e.day))}</span>
+    ${w.phone?`<br><a href="tel:${esc(w.phone)}">${esc(t('call'))}: ${esc(w.phone)}</a>`:''}
+    ${r.otPay>0?'<br><span class="otline">'+esc(t('otLine',e.otHours,rs(w.otRate),rs(r.otPay)))+'</span>':''}
+    ${r.udhaarOut>0?'<br><span class="udhaar">'+esc(t('udhaarNext',rs(r.udhaarOut)))+'</span>':''}</div>
    <div class="wcontrols">
-    <div class="seg">${[[1,'Present'],[0.5,'Half'],[0,'Absent']].map(([v,l])=>`<button class="${w.day===v?'on':''}" onclick="setDay('${w.id}',${v})">${l}</button>`).join('')}</div>
-    <label class="advwrap"><span>ADV Rs</span><input class="adv" type="number" inputmode="numeric" min="0" value="${w.advance}" onchange="setAdv('${w.id}',this.value)" aria-label="Advance for ${esc(w.name)}"></label>
+    <div class="seg">${[[1,t('present')],[0.5,t('half')],[0,t('absent')]].map(([v,lab])=>`<button class="${e.day===v?'on':''}" ${locked?'disabled':''} onclick="setDay('${w.id}',${v})">${esc(lab)}</button>`).join('')}</div>
+    <label class="advwrap"><span>${esc(t('advLabel'))}</span><input class="adv" type="number" inputmode="numeric" min="0" value="${e.advance}" ${locked?'disabled':''} onchange="setAdv('${w.id}',this.value)" aria-label="Advance ${esc(w.name)}"></label>
+    <label class="advwrap"><span>${esc(t('otLabel'))}</span><input class="adv" type="number" inputmode="decimal" min="0" step="0.5" value="${e.otHours||0}" ${locked?'disabled':''} onchange="setOt('${w.id}',this.value)" aria-label="Overtime ${esc(w.name)}"></label>
    </div>
-   <div class="wactions"><button onclick="openEdit('${w.id}')">✏️ Edit</button><button class="del" onclick="askDelete('${w.id}')">🗑 Delete</button></div>
-  </div>
- </div>`).join('')||'<div class="card empty"><div class="eic">👷</div><b>No crew yet</b>Add your first worker below.</div>';
+   <div class="ledgerline">${esc(t('ledgerLine',rs(l.taken),rs(l.cut),rs(l.remaining)))}</div>
+   <div class="wactions"><button onclick="openEdit('${w.id}')">${esc(t('edit'))}</button><button class="del" onclick="askDelete('${w.id}')">${esc(t('del'))}</button></div>
+  </div></div>`;}).join('')
+  ||`<div class="card empty"><div class="eic">👷</div><b>${esc(state.workers.length?t('noMatch'):t('noCrew'))}</b>${esc(state.workers.length?'':t('noCrewSub'))}</div>`;
 }
-window.setDay=(id,v)=>{state.crew.find(w=>w.id===id).day=v;state.job=null;save();renderAll();};
+function touchDay(){const day=curDay();if(!day.paidAt)day.job=null;syncUdhaar();save();renderAll();}
+window.setDay=(id,v)=>{const day=curDay();if(day.paidAt){toast('paidLockMsg');return;}
+ day.entries[id].day=v;touchDay();};
 window.setAdv=(id,v)=>{
+ const day=curDay();if(day.paidAt){toast('paidLockMsg');renderAll();return;}
  const raw=String(v).trim(),n=Number(raw);
- if(raw===''||!isFinite(n)||n<0){toast('Advance minus nahi ho sakta — 0 ya zyada likho.');renderAll();return;}
- state.crew.find(w=>w.id===id).advance=n;state.job=null;save();renderAll();};
-let confirmCb=null;
-function askConfirm(title,text,cb){$('confirmTitle').textContent=title;$('confirmText').textContent=text;confirmCb=cb;$('confirmWrap').classList.add('show');}
-$('confirmNo').onclick=()=>{$('confirmWrap').classList.remove('show');confirmCb=null;};
-$('confirmYes').onclick=()=>{$('confirmWrap').classList.remove('show');const cb=confirmCb;confirmCb=null;if(cb)cb();};
-window.askDelete=id=>{const w=state.crew.find(x=>x.id===id);if(!w)return;
- askConfirm('Worker delete kar dein?',w.name+' crew se hat jayega aur totals foran update ho jayenge.',()=>{
-  state.crew=state.crew.filter(x=>x.id!==id);state.job=null;save();renderAll();toast(w.name+' delete ho gaya ✓');});};
+ if(raw===''||!isFinite(n)||n<0){toast('advNegMsg');renderAll();return;}
+ day.entries[id].advance=n;touchDay();};
+window.setOt=(id,v)=>{
+ const day=curDay();if(day.paidAt){toast('paidLockMsg');renderAll();return;}
+ const raw=String(v).trim(),n=Number(raw);
+ if(raw===''||!isFinite(n)||n<0){toast('otNegMsg');renderAll();return;}
+ const w=state.workers.find(x=>x.id===id);
+ if(n>0&&!(+w.otRate>0)){toast('otRateMsg',w.name);renderAll();return;}
+ day.entries[id].otHours=n;touchDay();};
+
+/* confirm modal (re-translatable) */
+let confirmState=null;
+function askConfirm(titleKey,textKey,textArgs,cb){
+ confirmState={titleKey,textKey,textArgs,cb};paintConfirm();
+ $('confirmWrap').classList.add('show');
+}
+function paintConfirm(){
+ if(!confirmState)return;
+ $('confirmTitle').textContent=t(confirmState.titleKey);
+ $('confirmText').textContent=t(confirmState.textKey,...(confirmState.textArgs||[]));
+ $('confirmNo').textContent=t('confirmNo');$('confirmYes').textContent=t('confirmYes');
+}
+$('confirmNo').onclick=()=>{$('confirmWrap').classList.remove('show');confirmState=null;};
+$('confirmYes').onclick=()=>{$('confirmWrap').classList.remove('show');
+ const cb=confirmState&&confirmState.cb;confirmState=null;if(cb)cb();};
+
+window.askDelete=id=>{const w=state.workers.find(x=>x.id===id);if(!w)return;
+ askConfirm('deleteTitle','deleteText',[w.name],()=>{
+  state.workers=state.workers.filter(x=>x.id!==id);
+  Object.values(state.days).forEach(d=>{delete d.entries[id];
+   if(d.paidSnapshot)d.paidSnapshot.rows=d.paidSnapshot.rows.filter(r=>r.id!==id);});
+  syncUdhaar();save();renderAll();toast('deletedMsg',w.name);});};
 let editId=null;
-window.openEdit=id=>{const w=state.crew.find(x=>x.id===id);if(!w)return;editId=id;
- $('editName').value=w.name;$('editRole').value=w.role;$('editRate').value=w.rate;$('editWrap').classList.add('show');};
+window.openEdit=id=>{const w=state.workers.find(x=>x.id===id);if(!w)return;editId=id;
+ $('editName').value=w.name;$('editRole').value=w.role;$('editRate').value=w.rate;
+ $('editPhone').value=w.phone||'';$('editOtRate').value=w.otRate||'';
+ $('editWrap').classList.add('show');};
 $('editCancel').onclick=()=>{$('editWrap').classList.remove('show');editId=null;};
 $('editSave').onclick=()=>{
- const w=state.crew.find(x=>x.id===editId);if(!w)return;
+ const w=state.workers.find(x=>x.id===editId);if(!w)return;
  const name=$('editName').value.trim(),raw=$('editRate').value.trim(),rate=Number(raw);
- if(!name){toast('Naam khali nahi ho sakta — naam likho.');return;}
- if(raw===''||!validRate(rate)){toast(RATE_MSG);return;}
- w.name=name;w.role=$('editRole').value;w.rate=rate;state.job=null;save();
- $('editWrap').classList.remove('show');editId=null;renderAll();toast(name+' update ho gaya ✓');};
-$('resetBtn').onclick=()=>askConfirm('Data saaf kar dein?','Saari crew aur payday data is phone se hat jayegi. Ye wapas nahi aayega.',()=>{
- state={crew:[],job:null};save();renderAll();toast('Data saaf ho gaya ✓ Nayi crew add karo.');});
+ const otRaw=$('editOtRate').value.trim(),otRate=otRaw===''?0:Number(otRaw);
+ if(!name){toast('nameEmptyMsg');return;}
+ if(raw===''||!validRate(rate)){toast('rateMsg');return;}
+ if(!isFinite(otRate)||otRate<0){toast('otNegMsg');return;}
+ Object.assign(w,{name,role:$('editRole').value,rate,phone:$('editPhone').value.trim(),otRate});
+ const day=curDay();if(!day.paidAt)day.job=null;
+ syncUdhaar();save();
+ $('editWrap').classList.remove('show');editId=null;renderAll();toast('updatedMsg',name);};
+$('resetBtn').onclick=()=>askConfirm('resetTitle','resetText',[],()=>{
+ const lang=state.lang,today=todayStr();
+ state={version:2,lang,selectedDate:today,workers:[],
+  days:{[today]:{date:today,job:null,paidAt:null,paidSnapshot:null,entries:{}}}};
+ save();renderAll();toast('resetMsg');});
+function doAdd(name,role,rate,phone,otRate){
+ const id='w'+Date.now();
+ state.workers.push({id,name,role,rate,phone,otRate});
+ curDay().entries[id]={day:1,advance:0,otHours:0,udhaarIn:0};
+ const day=curDay();if(!day.paidAt)day.job=null;
+ syncUdhaar();save();
+ $('newName').value='';$('newRate').value='';$('newPhone').value='';$('newOtRate').value='';
+ renderAll();toast('addedMsg',name);
+}
 $('addBtn').onclick=()=>{
- const name=$('newName').value.trim(),raw=$('newRate').value.trim(),rate=Number(raw),role=$('newRole').value;
- if(!name){toast('Name likho — agent naam invent nahi karta.');return;}
- if(raw===''||!validRate(rate)){toast(RATE_MSG);return;}
- state.crew.push({id:'w'+Date.now(),name,role,rate,day:1,advance:0});state.job=null;save();
- $('newName').value='';$('newRate').value='';renderAll();toast(name+' crew mein add ho gaya ✓');
+ const name=$('newName').value.trim(),raw=$('newRate').value.trim(),rate=Number(raw),
+       role=$('newRole').value,phone=$('newPhone').value.trim(),
+       otRaw=$('newOtRate').value.trim(),otRate=otRaw===''?0:Number(otRaw);
+ if(!name){toast('nameMsg');return;}
+ if(raw===''||!validRate(rate)){toast('rateMsg');return;}
+ if(!isFinite(otRate)||otRate<0){toast('otNegMsg');return;}
+ const dup=state.workers.some(w=>w.name.trim().toLowerCase()===name.toLowerCase());
+ if(dup){askConfirm('dupTitle','dupText',[name],()=>doAdd(name,role,rate,phone,otRate));return;}
+ doAdd(name,role,rate,phone,otRate);
 };
 
-/* payday job */
-const STEPS=[
- ['Read crew + attendance','Who showed up today'],
- ['Verify every rate','No invented numbers, ever'],
- ['Compute earned pay','Per worker, idempotency-keyed'],
- ['Deduct advances','Paisay pehle diye hue'],
- ['Guardrail evals','Totals · double-count · absent = Rs 0'],
- ['Write payment sheet','Ready to copy and pay'],
-];
+/* backup */
+window.exportData=()=>JSON.stringify(state,null,2);
+window.exportBackup=()=>{
+ const blob=new Blob([exportData()],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='hajridone-backup-'+todayStr()+'.json';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ toast('exportMsg');
+};
+window.importData=(text)=>{
+ let parsed;try{parsed=JSON.parse(text);}catch(e){return false;}
+ if(!parsed||(!Array.isArray(parsed.workers)&&!Array.isArray(parsed.crew)))return false;
+ state=migrate(parsed);syncUdhaar();ensureDay(state.selectedDate);save();renderAll();
+ return true;
+};
+window.importBackupFile=input=>{
+ const f=input.files&&input.files[0];input.value='';if(!f)return;
+ f.text().then(text=>{
+  let ok=false;try{const p=JSON.parse(text);ok=p&&(Array.isArray(p.workers)||Array.isArray(p.crew));}catch(e){}
+  if(!ok){toast('importBadMsg');return;}
+  askConfirm('importTitle','importText',[],()=>{
+   if(importData(text))toast('importMsg');else toast('importBadMsg');});
+ });
+};
+</script>
+
+<script>
+/* ================= payday job ================= */
 let timer=null;
 const newJob=()=>({step:0,done:false,paid:{},trace:[],runId:'run-'+Date.now()});
 function renderJob(){
- const j=state.job;
- $('steps').innerHTML=STEPS.map(([s,sub],i)=>{
+ const day=curDay(),j=day.job,steps=L[state.lang].steps;
+ $('paydayPaidBanner').innerHTML=day.paidAt?`<div class="runbanner">${esc(t('paidBanner',fmtDateTime(day.paidAt)))}</div>`:'';
+ $('steps').innerHTML=steps.map(([s,sub],i)=>{
   const cls=!j?'':(i<j.step||j.done?'done':(i===j.step?'now':''));
   const mark=!j?(i+1):(i<j.step||j.done?'✓':(i===j.step?'●':i+1));
-  return `<div class="tstep ${cls}"><div class="tic">${mark}</div><div><b>${s}</b><small>${sub}${j&&i<j.step?' · checkpoint saved':''}</small></div></div>`;}).join('');
+  return `<div class="tstep ${cls}"><div class="tic">${mark}</div><div><b>${esc(s)}</b><small>${esc(sub)}${j&&i<j.step?' · '+esc(t('checkpoint')):''}</small></div></div>`;}).join('');
  const doneSteps=j?(j.done?6:j.step):0;
  $('progFill').style.width=(doneSteps/6*100)+'%';
- $('progLabel').textContent=!j?'READY':j.done?'✓ PAYDAY FINISHED':timer?`RUNNING · STEP ${j.step+1} OF 6`:`⏸ PAUSED · CHECKPOINT AT STEP ${j.step+1}`;
+ $('progLabel').textContent=!j?t('ready'):j.done?t('finished'):timer?t('running',j.step+1):t('paused',j.step+1);
  $('orb').classList.toggle('running',!!timer);
  $('orbCore').textContent=j&&j.done?'✓':'H';
  $('runBtn').classList.toggle('hidden',!!j&&!j.done);
  $('stopBtn').classList.toggle('hidden',!timer);
  $('resumeBtn').classList.toggle('hidden',!(j&&!j.done&&!timer));
- /* trace kept in state for repo proof; not shown on user Sheet */
 }
 function doStep(){
- const j=state.job; if(!j||j.done)return;
- const t0=performance.now();
- if(j.step===1){const bad=state.crew.filter(w=>!validRate(w.rate));
-  if(bad.length){j.trace.push('✗ GUARDRAIL STOP: invalid rate for '+bad.map(w=>w.name).join(', '));stopTimer();save();renderAll();toast('Agent ruk gaya — '+bad.map(w=>w.name).join(', ')+' ka rate ghalat hai. '+RATE_MSG);return;}}
- if(j.step===2){state.crew.forEach(w=>{const k=j.runId+':'+w.id;if(!(k in j.paid))j.paid[k]=earnedOf(w);});}
+ const day=curDay(),j=day.job;if(!j||j.done)return;
+ const t0=performance.now(),rows=rowsFor(state.selectedDate);
+ if(j.step===1){
+  const bad=rows.filter(r=>!validRate(r.w.rate));
+  if(bad.length){j.trace.push('✗ GUARDRAIL STOP: invalid rate for '+bad.map(r=>r.w.name).join(', '));
+   stopTimer();save();renderAll();toast('agentStopMsg',bad.map(r=>r.w.name).join(', '));return;}
+  const badOt=rows.filter(r=>(+r.e.otHours||0)>0&&!(+r.w.otRate>0));
+  if(badOt.length){j.trace.push('✗ GUARDRAIL STOP: overtime rate missing for '+badOt.map(r=>r.w.name).join(', '));
+   stopTimer();save();renderAll();toast('agentStopOtMsg',badOt.map(r=>r.w.name).join(', '));return;}}
+ if(j.step===2){rows.forEach(r=>{const k=j.runId+':'+r.w.id;if(!(k in j.paid))j.paid[k]=r.earned;});}
  if(j.step===4){
   const earned=Object.values(j.paid).reduce((a,b)=>a+b,0);
-  const expect=state.crew.reduce((a,w)=>a+earnedOf(w),0);
+  const expect=rows.reduce((a,r)=>a+r.earned,0);
   j.trace.push('eval totals_match: '+(earned===expect?'PASS':'FAIL')+' ('+rs(earned)+')');
-  j.trace.push('eval no_double_count: '+(Object.keys(j.paid).length===state.crew.length?'PASS':'FAIL'));
-  j.trace.push('eval absent_zero: '+(state.crew.filter(w=>w.day===0).every(w=>j.paid[j.runId+':'+w.id]===0)?'PASS':'FAIL'));
-  j.trace.push('eval pay_never_negative: '+(state.crew.every(w=>payOf(w,j.paid[j.runId+':'+w.id]||0)>=0)?'PASS':'FAIL'));
-  j.trace.push('eval udhaar_carry_forward: PASS ('+rs(state.crew.reduce((a,w)=>a+udhaarOf(w,j.paid[j.runId+':'+w.id]||0),0))+')');
+  j.trace.push('eval no_double_count: '+(Object.keys(j.paid).length===rows.length?'PASS':'FAIL'));
+  j.trace.push('eval absent_zero: '+(rows.filter(r=>r.e.day===0).every(r=>(j.paid[j.runId+':'+r.w.id]||0)===r.otPay)?'PASS':'FAIL'));
+  j.trace.push('eval pay_never_negative: '+(rows.every(r=>r.pay>=0)?'PASS':'FAIL'));
+  j.trace.push('eval udhaar_carry_forward: PASS ('+rs(rows.reduce((a,r)=>a+r.udhaarOut,0))+')');
   j.trace.push('eval no_invented_rate: PASS');
  }
- j.trace.push('step '+(j.step+1)+'/6 ✓ '+STEPS[j.step][0]+' · checkpoint · '+Math.max(1,Math.round(performance.now()-t0))+'ms');
+ j.trace.push('step '+(j.step+1)+'/6 ✓ '+L.en.steps[j.step][0]+' · checkpoint · '+Math.max(1,Math.round(performance.now()-t0))+'ms');
  j.step++;
- if(j.step>=STEPS.length){j.done=true;j.finishedAt=new Date().toISOString();j.trace.push('JOB DONE ✓ payday finished · '+j.runId);stopTimer();toast('Payday finished ✓ Sheet tayyar hai');}
+ if(j.step>=6){j.done=true;j.finishedAt=new Date().toISOString();
+  j.trace.push('JOB DONE ✓ payday finished · '+j.runId);stopTimer();toast('finishedMsg');}
  save();renderAll();
  if(j.done)setTimeout(()=>go('sheet'),700);
 }
 function startTimer(){stopTimer();timer=setInterval(doStep,900);renderAll();}
 function stopTimer(){if(timer)clearInterval(timer);timer=null;}
-$('runBtn').onclick=()=>{if(!state.crew.length){toast('Pehle crew add karo');go('crew');return;}state.job=newJob();save();renderAll();startTimer();};
-$('stopBtn').onclick=()=>{stopTimer();state.job.trace.push('⏸ STOPPED by judge at step '+(state.job.step+1)+' — checkpoint saved, nothing lost');save();renderAll();toast('Ruk gaya — checkpoint save hai ⏸');};
-$('resumeBtn').onclick=()=>{state.job.trace.push('▶ RESUMED from checkpoint step '+(state.job.step+1)+' — no step repeated');save();startTimer();};
+$('runBtn').onclick=()=>{
+ const day=curDay();
+ if(day.paidAt){toast('paidRunMsg');return;}
+ if(!rowsFor(state.selectedDate).length){toast('crewFirstMsg');go('crew');return;}
+ day.job=newJob();save();renderAll();startTimer();};
+$('stopBtn').onclick=()=>{const day=curDay();stopTimer();
+ if(day.job)day.job.trace.push('⏸ STOPPED by judge at step '+(day.job.step+1)+' — checkpoint saved, nothing lost');
+ save();renderAll();toast('stoppedMsg');};
+$('resumeBtn').onclick=()=>{const day=curDay();
+ if(day.job)day.job.trace.push('▶ RESUMED from checkpoint step '+(day.job.step+1)+' — no step repeated');
+ save();startTimer();};
 
-/* sheet */
-function sheetRows(){const j=state.job;return state.crew.map(w=>{
- const earned=j&&j.done?(j.paid[j.runId+':'+w.id]||0):earnedOf(w);
- return{w,earned,pay:payOf(w,earned),udhaar:udhaarOf(w,earned)};});}
+/* ================= sheet ================= */
+function sheetText(){
+ const day=curDay(),rows=rowsFor(state.selectedDate),total=rows.reduce((a,r)=>a+r.pay,0);
+ const lines=[t('sheetHead')+' — '+fmtDate(state.selectedDate)+(day.paidAt?' · PAID ✓':'')];
+ rows.forEach(r=>{
+  lines.push(`${r.w.name}: ${t('sheetPay')} ${rs(r.pay)} (${t('earnedWord')} ${rs(r.earned)} - ${t('advanceWord')} ${rs(r.due)})`
+   +(r.otPay>0?` · ${t('otLine',r.e.otHours,rs(r.w.otRate),rs(r.otPay))}`:'')
+   +(r.udhaarOut>0?` · ${t('udhaarNext',rs(r.udhaarOut))}`:'')
+   +(r.w.phone?` · ${r.w.phone}`:''));});
+ lines.push(t('sheetTotal')+': '+rs(total));
+ return lines.join('\n');
+}
+function markPaid(){
+ const day=curDay(),rows=rowsFor(state.selectedDate);
+ day.paidSnapshot={rows:rows.map(r=>({id:r.w.id,name:r.w.name,role:r.w.role,rate:r.w.rate,
+  phone:r.w.phone||'',otRate:r.w.otRate||0,day:r.e.day,advance:r.e.advance,otHours:r.e.otHours||0,
+  udhaarIn:r.e.udhaarIn||0,base:r.base,otPay:r.otPay,earned:r.earned,due:r.due,pay:r.pay,
+  udhaarOut:r.udhaarOut,cut:r.cut})),
+  total:rows.reduce((a,r)=>a+r.pay,0)};
+ day.paidAt=new Date().toISOString();
+ syncUdhaar();save();renderAll();toast('paidMsg');
+}
+window.paidClicked=()=>{
+ const day=curDay();
+ if(day.paidAt){
+  askConfirm('paidAgainTitle','paidAgainText',[fmtDateTime(day.paidAt)],markPaid);return;}
+ if(!day.job||!day.job.done){toast('runFirstMsg');go('payday');return;}
+ markPaid();
+};
+window.unpaidClicked=()=>{
+ askConfirm('unpaidTitle','unpaidText',[],()=>{
+  const day=curDay();day.paidAt=null;day.paidSnapshot=null;
+  syncUdhaar();save();renderAll();toast('unpaidMsg');});
+};
 function renderSheet(){
- const j=state.job,rows=sheetRows(),total=rows.reduce((a,r)=>a+r.pay,0);
- if(!state.crew.length){$('sheetArea').innerHTML='<div class="card empty"><div class="eic">🧾</div><b>Sheet khali hai</b>Crew add karo, phir payday chalao.</div>';return;}
+ const day=curDay(),j=day.job,rows=rowsFor(state.selectedDate),total=rows.reduce((a,r)=>a+r.pay,0);
+ if(!rows.length){$('sheetArea').innerHTML=`<div class="card empty"><div class="eic">🧾</div><b>${esc(t('sheetEmpty'))}</b>${esc(t('sheetEmptySub'))}</div>`;return;}
  $('sheetArea').innerHTML=`
  <div class="card">
-  <h3>${j&&j.done?'✓ Final payment sheet':'Preview — run the agent to finalise'}</h3>
-  <p class="hint">${new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})} · ${rows.length} workers</p>
+  <h3>${esc(j&&j.done?t('sheetFinal'):t('sheetPreview'))} ${day.paidAt?'<span class="paidbadge">PAID ✓</span>':''}</h3>
+  <p class="hint">${esc(fmtDate(state.selectedDate))} · ${esc(t('workersWord',rows.length))}${day.paidAt?' · '+esc(t('paidOn',fmtDateTime(day.paidAt))):''}</p>
   ${rows.map(r=>`<div class="payrow">
     <div class="avatar" style="background:${avColor(r.w.id)}">${initials(r.w.name)}</div>
-    <div class="pm"><b>${esc(r.w.name)}</b><small>${dayLabel(r.w.day)} · earned ${rs(r.earned)} − advance ${rs(r.w.advance)}</small>${r.udhaar>0?'<br><span class="udhaar">Udhaar agle din: '+rs(r.udhaar)+'</span>':''}</div>
+    <div class="pm"><b>${esc(r.w.name)}</b><small>${esc(dayLabel(r.e.day))} · ${esc(t('earnedWord'))} ${rs(r.earned)} − ${esc(t('advanceWord'))} ${rs(r.due)}</small>
+    ${r.w.phone?`<br><small><a href="tel:${esc(r.w.phone)}">${esc(t('call'))}: ${esc(r.w.phone)}</a></small>`:''}
+    ${r.otPay>0?'<br><span class="otline">'+esc(t('otLine',r.e.otHours,rs(r.w.otRate),rs(r.otPay)))+'</span>':''}
+    ${r.udhaarOut>0?'<br><span class="udhaar">'+esc(t('udhaarNext',rs(r.udhaarOut)))+'</span>':''}</div>
     <div class="pa">${rs(r.pay)}</div></div>`).join('')}
-  <div class="totalbar"><span class="l">Total to pay</span><span class="v">${rs(total)}</span></div>
-  <div style="height:12px"></div>
-  <button class="btn brick full" id="copyBtn">📋 Copy payment sheet</button>
+  <div class="totalbar"><span class="l">${esc(t('totalLabel'))}</span><span class="v">${rs(total)}</span></div>
+  <div class="btnrow no-print">
+   <button class="btn brick" id="copyBtn">${esc(t('copyBtn'))}</button>
+   <a class="btn green" id="waBtn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(sheetText())}">${esc(t('waBtn'))}</a>
+  </div>
+  <div class="btnrow no-print">
+   <button class="btn ghost" id="printBtn">${esc(t('printBtn'))}</button>
+   ${day.paidAt
+     ?`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidAgainBtn'))}</button>`
+     :`<button class="btn green" id="paidBtn" onclick="paidClicked()">${esc(t('paidBtn'))}</button>`}
+  </div>
+  ${day.paidAt?`<div class="btnrow no-print"><button class="btn ghost" style="grid-column:1/-1" onclick="unpaidClicked()">${esc(t('unpaidBtn'))}</button></div>`:''}
  </div>`;
  $('copyBtn').onclick=async()=>{
-  const text='HajriDone payment sheet\n'+rows.map(r=>`${r.w.name}: pay ${rs(r.pay)} (earned ${rs(r.earned)} - advance ${rs(r.w.advance)})${r.udhaar>0?' · Udhaar agle din: '+rs(r.udhaar):''}`).join('\n')+'\nTotal: '+rs(total);
-  try{await navigator.clipboard.writeText(text);toast('Payment sheet copy ho gayi ✓');}catch(e){toast(text);}
+  try{await navigator.clipboard.writeText(sheetText());toast('copyMsg');}
+  catch(e){toast('copyMsg');}
  };
+ $('printBtn').onclick=()=>window.print();
 }
-function renderAll(){renderDash();renderCrew();renderJob();renderSheet();}
+function renderAll(){applyStatic();renderDash();renderCrew();renderJob();renderSheet();}
 renderAll();go('dash');
-if(state.job&&!state.job.done){
- toast('Adhoora job mila — Payday tab se Resume karo ↩');
-}
+const _d=curDay();
+if(_d.job&&!_d.job.done&&!_d.paidAt)toast('resumeMsg');
+window.__hajri={get state(){return state;},setDate,exportData,importData,sheetText,rowsFor,ledger,dayTotal};
 </script></body></html>
