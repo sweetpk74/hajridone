@@ -13,8 +13,8 @@ def run_job(crew, stop_after=None, job=None):
     steps = ["read", "verify_rates", "compute", "deduct", "evals", "sheet"]
     while job["step"] < len(steps):
         s = steps[job["step"]]
-        if s == "verify_rates" and any(not w["rate"] for w in crew):
-            job["trace"].append("GUARDRAIL STOP: missing rate")
+        if s == "verify_rates" and any(not isinstance(w["rate"],(int,float)) or w["rate"]<=0 for w in crew):
+            job["trace"].append("GUARDRAIL STOP: invalid rate (must be > 0)")
             return job, None
         if s == "compute":
             for w in crew:
@@ -25,7 +25,7 @@ def run_job(crew, stop_after=None, job=None):
         if stop_after is not None and job["step"] == stop_after:
             job["trace"].append("STOPPED halfway")
             return job, None
-    sheet = [(w["name"], job["paid"][f"run:{w['id']}"] - w["advance"]) for w in crew]
+    sheet = [(w["name"], max(0, job["paid"][f"run:{w['id']}"] - w["advance"])) for w in crew]  # pay floor Rs 0; excess advance = udhaar agle din
     return job, sheet
 
 def check(name, crew, expect_total=None, **kw):
@@ -44,12 +44,12 @@ crew = [
     {"id": "w4", "name": "Usman", "rate": 1500, "day": 0, "advance": 300},
 ]
 results = [
-    check("normal day", crew, 1500 + 1500 + 900 - 300),
-    check("stop halfway then resume (no double-count)", crew, 3600, stop_after=3),
+    check("normal day (absent udhaar not deducted)", crew, 1500 + 1500 + 900 + 0),
+    check("stop halfway then resume (no double-count)", crew, 3900, stop_after=3),
     check("all absent", [{**w, "day": 0, "advance": 0} for w in crew], 0),
-    check("advance bigger than earned", [{**crew[0], "advance": 4000}], -1500),
+    check("advance bigger than earned (pay floor 0, udhaar carry)", [{**crew[0], "advance": 4000}], 0),
     check("missing rate stops, never invents", [{**crew[0], "rate": 0}], None),
-    check("new worker added live", crew + [{"id": "w5", "name": "New", "rate": 2000, "day": 1, "advance": 0}], 5600),
+    check("new worker added live", crew + [{"id": "w5", "name": "New", "rate": 2000, "day": 1, "advance": 0}], 5900),
 ]
 print(f"\n{sum(results)}/{len(results)} evals passed")
 if os.environ.get("FI_API_KEY") and os.environ.get("FI_SECRET_KEY"):
