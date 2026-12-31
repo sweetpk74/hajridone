@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HajriDone — the agent that finishes payday</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:#efe5cd;color:#2c463a}
+  .deck{scroll-snap-type:y mandatory;overflow-y:auto;height:100dvh}
+  section{scroll-snap-align:start;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:8vw 7vw;background:linear-gradient(180deg,#fdf6e7,#f7ead2);border-bottom:3px solid #c98a2d}
+  .kicker{font-family:Arial,sans-serif;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#b3402a;font-weight:bold;margin-bottom:14px}
+  h1{font-size:clamp(38px,9vw,72px);line-height:1.05;margin-bottom:16px}
+  h2{font-size:clamp(30px,7vw,52px);line-height:1.1;margin-bottom:18px}
+  p,li{font-size:clamp(17px,4.4vw,24px);line-height:1.55}
+  ul{list-style:none}
+  li{padding:10px 0 10px 30px;position:relative;border-bottom:1px dashed #c98a2d}
+  li:before{content:"✓";position:absolute;left:0;color:#2e7d4f;font-weight:bold}
+  .big{font-size:clamp(20px,5.5vw,30px)}
+  .stamp{display:inline-block;border:3px solid #b3402a;color:#b3402a;border-radius:8px;padding:6px 14px;font-family:Arial,sans-serif;font-weight:bold;transform:rotate(-3deg);margin:14px 0}
+  .steps{display:grid;gap:12px;margin-top:8px}
+  .step{background:#fffdf4;border:2px solid #3d4f44;border-radius:14px;padding:16px 18px;box-shadow:4px 4px 0 #3d4f44}
+  .step b{color:#b3402a;font-family:Arial,sans-serif;letter-spacing:1px}
+  a{color:#b3402a;word-break:break-all}
+  .links p{margin:12px 0}
+  .num{font-family:Arial,sans-serif;color:#c98a2d;font-weight:bold;font-size:14px;margin-top:26px}
+  img.shot{max-width:300px;width:70%;border:3px solid #3d4f44;border-radius:18px;margin:18px auto 0;display:block;box-shadow:6px 6px 0 #3d4f44}
+  @media(min-width:800px){.steps{grid-template-columns:1fr 1fr}section{padding:5vw 12vw}}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section>
+  <div class="kicker">Future AGI Hacks · Best agent for a real job</div>
+  <h1>HajriDone</h1>
+  <p class="big">The agent that finishes payday.</p>
+  <p>A contractor taps attendance. The agent does the rest — and never double-counts a single rupee.</p>
+  <div><span class="stamp">TEAM GRIDLINE BUILDERS</span></div>
+  <p class="num">1 / 6 · scroll down ↓</p>
+</section>
+
+<section>
+  <div class="kicker">The problem</div>
+  <h2>Payday lives in a paper register</h2>
+  <ul>
+    <li>Small construction contractors in Pakistan pay daily-wage crews in cash, every day.</li>
+    <li>Attendance, half-days and advances (udhaar) are written by hand — maths is slow, mistakes cost real money.</li>
+    <li>An absent worker with an advance, a half-day rate, yesterday's leftover udhaar: one wrong line and someone is overpaid or underpaid.</li>
+    <li>The contractor is on site, on a phone. No computer, no accountant, no signup.</li>
+  </ul>
+  <p class="num">2 / 6</p>
+</section>
+
+<section>
+  <div class="kicker">How the agent works</div>
+  <h2>Plan → Step → Checkpoint → Resume</h2>
+  <div class="steps">
+    <div class="step"><b>PLAN</b><p>Read today's hajri: Present / Half / Absent for every worker.</p></div>
+    <div class="step"><b>STEP</b><p>Verify rates, compute pay, deduct advances, carry leftover udhaar forward.</p></div>
+    <div class="step"><b>CHECKPOINT</b><p>Every step is saved. Stop the run halfway — nothing is lost, nothing repeats.</p></div>
+    <div class="step"><b>RESUME</b><p>It picks up exactly where it stopped and writes the final payment sheet.</p></div>
+  </div>
+  <p style="margin-top:16px">The long-running job loop follows the Omega agent pattern: interrupt it mid-job and it still finishes correctly.</p>
+  <p class="num">3 / 6</p>
+</section>
+
+<section>
+  <div class="kicker">Future AGI · evaluate, guard, observe</div>
+  <h2>Guardrails on every run</h2>
+  <ul>
+    <li>Every payday run emits a step trace plus guardrail evals: <b>totals_match</b>, <b>no_double_count</b>, <b>absent_zero</b>, <b>no_invented_rate</b>.</li>
+    <li><b>evals.py</b> runs the same suite headlessly — <b>6/6 scenarios pass</b>, including stop-halfway-and-resume.</li>
+    <li>Pay can never go below Rs 0; leftover advance becomes udhaar carried to tomorrow, never taken from other workers.</li>
+    <li>With a free Future AGI Cloud key, traces and evals export to Future AGI. Without a key, everything runs locally at $0.</li>
+  </ul>
+  <p class="num">4 / 6</p>
+</section>
+
+<section>
+  <div class="kicker">What the contractor gets</div>
+  <h2>Built for the site, on the phone</h2>
+  <ul>
+    <li>Date history with weekly &amp; monthly totals — unmarked days count as Rs 0, never invented pay.</li>
+    <li>Udhaar khata per worker, Paid marking with lock — the same day cannot be paid twice.</li>
+    <li>WhatsApp share, print/PDF sheet, backup export/import, overtime, search.</li>
+    <li>Full English / Roman Urdu, data saved only on the phone, no signup, no payment.</li>
+  </ul>
+  <img class="shot" src="demo/hajridone-v10-dashboard.png" alt="HajriDone dashboard on a phone">
+  <p class="num">5 / 6</p>
+</section>
+
+<section class="links">
+  <div class="kicker">Try it</div>
+  <h2>HajriDone is live</h2>
+  <p><b>Live app:</b><br><a href="https://sweetpk74.github.io/hajridone/?v=10">sweetpk74.github.io/hajridone</a></p>
+  <p><b>Demo video (43s):</b><br><a href="https://sweetpk74.github.io/hajridone/demo/hajridone-demo-v10.mp4">watch the demo</a></p>
+  <p><b>Public repo + evals:</b><br><a href="https://github.com/sweetpk74/hajridone">github.com/sweetpk74/hajridone</a></p>
+  <p style="margin-top:20px">Team <b>Gridline Builders</b> · Built from 29 Dec 2026 for Future AGI Hacks · Real business problems</p>
+  <div><span class="stamp">PAYDAY, DONE ✓</span></div>
+  <p class="num">6 / 6</p>
+</section>
+
+</div>
+</body>
+</html>
